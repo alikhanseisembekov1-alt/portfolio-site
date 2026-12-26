@@ -481,6 +481,6 @@ body { font-family: var(--sans); font-size: 16px; }
 .art-strip:hover .go { text-decoration-thickness: 2px; } .art-strip:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .foot-tools { margin-left: auto; display: flex; gap: 8px; }
 @media (max-width: 700px) { .art-cap .go { margin-left: 0; } .hello .lede { font-size: 16px; } }
-.callout { max-width: 230px; } .readout { background: var(--chip); padding: 4px 12px; margin-left: -12px; align-self: flex-start; }
+.callout { max-width: 230px; letter-spacing: 0; font-size: 12px; margin-left: -10px; } .readout { background: var(--chip); padding: 4px 12px; margin-left: -12px; align-self: flex-start; }
 /* phones: the CV button comes before the numbers so it is on the first screen; compact 3D labels */
 @media (max-width: 700px) { #home .stats { order: 1; } #home .hint { order: 2; } .callout { font-size: 11.5px; letter-spacing: 0; max-width: 230px; } }
