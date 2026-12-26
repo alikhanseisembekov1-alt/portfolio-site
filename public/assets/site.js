@@ -75,7 +75,7 @@
   var CASES = {
     fet: { meta: [['Status', 'In progress'], ['Role', 'Fabrication and simulation'], ['With', 'Prof. Harry Ruda ; Lucy Su']], title: 'InAs NANOWIRE FET SENSOR', kicker: '01 · Sep 2026 – present · Ruda Group, University of Toronto',
       problem: 'Most biosensors need fluorescent labels and bench instruments. A nanowire transistor can read a binding event directly as a change in current, because nearly all of its atoms sit at the surface.',
-      approach: ['Drop-cast InAs nanowires onto p⁺ Si / SiO₂ (100 nm) substrates and mapped them by optical microscopy.', 'Patterned source and drain contacts by LOR2A / S1811 bilayer photolithography at the Toronto Nanofabrication Centre.', 'Set up molecular-dynamics simulations of the nanowire–electrolyte interface to map the electrostatic potential.'],
+      approach: ['Drop-cast InAs nanowires onto p⁺ Si / SiO₂ (100 nm) substrates and mapped them by optical microscopy.', 'Patterned source and drain contacts by LOR2A / S1811 bilayer photolithography.', 'Set up molecular-dynamics simulations of the nanowire–electrolyte interface to map the electrostatic potential.'],
       result: 'In progress. Nanowires are placed, the contact pattern is exposed, and the first simulations are running.',
       next: '(NH₄)₂S passivation, Ti/Au metallization and lift-off, then wire bonding. After that: pH sensing in PBS and biotin–streptavidin detection, with a PDMS microfluidic flow cell for analyte delivery.',
       stack: ['Photolithography', 'Optical microscopy', 'Molecular dynamics', 'Python'], fig: { tpl: 'tpl-fet', cap: 'The device in cross-section' } },
@@ -944,13 +944,15 @@
     PORT = P; SUIT = Sx; return true;
   }
   var intro = { on: false, t0: null }, spin = 0, replayBtn = document.getElementById('replay');
+  // the intro plays the first time the 3D screen comes into view
+  function whenHome(fn) { new IntersectionObserver(function (es, ob) { if (es[es.length - 1].isIntersecting) { ob.disconnect(); fn(); } }, { threshold: 0.6 }).observe(document.getElementById('home')); }
   function startIntro() { if (reduce || !PORT) return; intro.on = true; intro.t0 = null; }
   (function () {
     var img = document.querySelector('.hello img');
-    function go() { if (buildPortrait()) { replayBtn.hidden = false; if (window.scrollY < 10) startIntro(); } }
+    function go() { if (buildPortrait()) { replayBtn.hidden = false; whenHome(startIntro); } }
     if (img && img.complete) go(); else if (img) img.addEventListener('load', go);
   })();
-  replayBtn.addEventListener('click', function () { window.scrollTo(0, 0); pSmooth = 0; startIntro(); });
+  replayBtn.addEventListener('click', function () { document.getElementById('home').scrollIntoView(); pSmooth = 0; startIntro(); });
 
   var mat = new THREE.ShaderMaterial({
     transparent: true, depthTest: false, depthWrite: false,
@@ -1073,7 +1075,10 @@
     return 0;
   }
   var tmp = new THREE.Vector3(), skT = 0, lastSk = 0, hT = 0, hPh = 0, hK = 1, skPos = new THREE.Vector3(), skDir = new THREE.Vector3();
+  var frontEl = document.getElementById('front'), drawn = 0;
   function frame(now) {
+    if (drawn > 5 && frontEl && window.scrollY < 4) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen
+    drawn++;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;
     if (!reduce && !intro.on) spin += dt * 0.12;

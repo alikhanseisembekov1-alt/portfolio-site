@@ -22,7 +22,7 @@
 <svg id="callouts" aria-hidden="true"></svg>
 
 <header class="bar">
-  <a class="name" href="#home">Alikhan Seisembekov</a>
+  <a class="name" href="#front">Alikhan Seisembekov</a>
   <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav aria-label="Sections" id="nav">
     <a href="#fet">Work</a><a href="#experience">Experience</a><a href="/art">Art</a><a href="#about">Skills</a>
@@ -435,6 +435,21 @@
 <img id="img-pores" src="/assets/img/sem-pores.jpg" alt="Electron microscope image of a membrane surface densely covered in small dark pores" hidden>
 
 <main id="root" data-lens="research">
+  <section id="front" aria-label="Introduction">
+    <div class="fr-text">
+      <h1>Alikhan<br>Seisembekov</h1>
+      <p>Nanotechnology engineer working on biosensors, neural signals and AI for materials research.</p>
+      <div class="fr-go"><a class="fr-btn" href="#home">See my work</a><a class="r" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Open my CV</a><a class="i" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Open my CV</a><a href="/art">Explore the art</a></div>
+    </div>
+    <figure>
+      <div class="fr-stage"><canvas aria-hidden="true"></canvas></div>
+      <figcaption>
+        <div><b id="fr-name"></b><span id="fr-text"></span> <a id="fr-link" href="#fet">See the project</a> <span>Drag to turn it.</span></div>
+        <div class="fr-ctl"><button type="button" id="fr-prev" aria-label="Previous artwork">←</button><button type="button" id="fr-play">Pause</button><button type="button" id="fr-next" aria-label="Next artwork">→</button></div>
+      </figcaption>
+    </figure>
+  </section>
+
   <section class="screen" id="home">
     <div class="hello">
       <figure class="photo" style="--rot: -3deg">
@@ -446,7 +461,7 @@
         <p class="lede i">18 months of co-op R&amp;D in medical devices, optics and battery materials. I build and test sensors, automate measurements, and ship analysis pipelines.</p>
       </div>
     </div>
-    <h1>Materials <span class="x">×</span><br>Neuro <span class="x">×</span> AI</h1>
+    <div class="h1" role="heading" aria-level="2">Materials <span class="x">×</span><br>Neuro <span class="x">×</span> AI</div>
     <div class="stats r">
       <div><b>115</b><span>human neurons analysed across 749 recordings</span></div>
       <div><b>87.5 → 100%</b><span>extraction accuracy with a physics validator, pilot test</span></div>
@@ -744,10 +759,11 @@
       <span class="links"><a href="https://www.linkedin.com/in/alikhan-seisembekov-81874521a">LinkedIn</a> · <a href="https://github.com/alikhanseisembekov1-alt">GitHub</a></span>
       <span class="cvdl"><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">CV · Research</a><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">CV · Industry R&amp;D</a></span>
     </div>
-      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#home">Back to top</a></p>
+      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#front">Back to top</a></p>
   </section>
 </main>
 
+<script src="/assets/front.js"></script>
 <script src="/assets/vendor/three.min.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/art/art.js" defer></script>
