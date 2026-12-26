@@ -436,18 +436,32 @@
 
 <main id="root" data-lens="research">
   <section id="front" aria-label="Introduction">
-    <div class="fr-text">
-      <h1>Alikhan<br>Seisembekov</h1>
+    <h1 class="plate" aria-label="Alikhan Seisembekov"><span>Alikhan</span> <span>Seisembekov</span></h1>
+    <p class="dateline"><span>Toronto</span><span>Nanotechnology and materials</span><span>Portfolio 2026</span></p>
+    <div class="lead">
+      <h2>Engineering materials from the nanoscale up</h2>
       <p>Nanotechnology engineer working on nanowire sensors, new materials, and AI tools for materials research.</p>
-      <div class="fr-go"><a class="fr-btn" href="#home">See my work</a><a class="r" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Open my CV</a><a class="i" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Open my CV</a><a href="/art">Explore the art</a></div>
+      <div class="fr-go"><a class="fr-btn" href="#home">See my work</a><a class="r" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Open my CV</a><a class="i" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Open my CV</a></div>
+      <img class="perch" src="/assets/art/bird-1.webp" alt="">
     </div>
     <figure>
-      <div class="fr-stage"><canvas aria-hidden="true"></canvas></div>
+      <div class="fr-stage"><canvas id="fr-kal" aria-hidden="true"></canvas><canvas id="fr-thread" aria-hidden="true" hidden></canvas></div>
       <figcaption>
-        <div><b id="fr-name"></b><span id="fr-text"></span> <a id="fr-link" href="#fet">See the project</a> <span>Drag to turn it.</span></div>
-        <div class="fr-ctl"><button type="button" id="fr-prev" aria-label="Previous artwork">←</button><button type="button" id="fr-play">Pause</button><button type="button" id="fr-next" aria-label="Next artwork">→</button></div>
+        <div><b id="fr-name"></b> <span id="fr-text"></span> <a id="fr-link" href="#fet">See the project</a></div>
+        <div class="fr-ctl"><button type="button" id="fr-open" aria-pressed="false">Unfold</button><button type="button" id="fr-play">Pause</button><button type="button" id="fr-prev" aria-label="Previous picture">←</button><button type="button" id="fr-next" aria-label="Next picture">→</button></div>
       </figcaption>
     </figure>
+    <nav class="inside" aria-label="In this portfolio">
+      <h2>Inside</h2>
+      <a href="#fet"><span>Nanowire sensor</span><i>1</i></a>
+      <a href="#capstone"><span>Dental composite</span><i>2</i></a>
+      <a href="#agent"><span>Materials AI agent</span><i>3</i></a>
+      <a href="#wires"><span>Metal nanowires</span><i>4</i></a>
+      <a href="#lenia"><span>Artificial life</span><i>5</i></a>
+      <a href="#experience"><span>Experience</span><i>6</i></a>
+      <a href="/art"><span>The art page</span><i>7</i></a>
+      <img class="perch" src="/assets/art/bird-2.webp" alt="">
+    </nav>
   </section>
 
   <section class="screen" id="home">
@@ -761,6 +775,7 @@
   </section>
 </main>
 
+<script src="/assets/kaleido.js"></script>
 <script src="/assets/front.js"></script>
 <script src="/assets/vendor/three.min.js"></script>
 <script src="/assets/brain.js"></script>
