@@ -49,6 +49,7 @@
   var PICS = {
     starry: { src: 'assets/art/starry-night.jpg', alt: 'The Starry Night by Vincent van Gogh', y: 0.3, gain: 1.4, about: 'Vincent van Gogh, 1889. The lines follow the direction of his brushstrokes, measured from the picture itself.' },
     wave: { src: 'assets/art/great-wave.jpg', alt: 'The Great Wave by Katsushika Hokusai', y: 0.5, gain: 1.05, about: 'Katsushika Hokusai, about 1831. The same method finds the ribs of the wave and lets them run.' },
+    me: { src: 'assets/art/portrait.jpg', alt: 'Drawn portrait of Alikhan Seisembekov in dark glasses and a black turtleneck', y: 0.12, gain: 1.4, fine: true, base: 0.42, about: 'A portrait of me. The lines follow the hair, the folds of the sweater and the edges of the glasses.' },
     wires: { src: 'assets/art/nanowires.jpg', alt: 'Electron micrograph of metal nanowires', y: 0.4, tint: true, link: '/#file-wires', about: 'Metal nanowires from my own project, seen in an electron microscope. Same method, no painter: the lines run along each wire.' }
   };
   var img = $('flow-img'), GW = 420, F = null;
@@ -60,7 +61,7 @@
       for (y = 0; y < h; y++) { a[y * w + x] = s / n; s += b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x]; } }
   }
   function field(pic, w, h) {
-    var gw = GW, gh = Math.max(40, Math.round(GW * h / w)), k = document.createElement('canvas'), g = k.getContext('2d', { willReadFrequently: true });
+    var gw = pic.fine ? 640 : GW, gh = Math.max(40, Math.round(gw * h / w)), k = document.createElement('canvas'), g = k.getContext('2d', { willReadFrequently: true });
     k.width = gw; k.height = gh;
     var s = Math.max(gw / img.naturalWidth, gh / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
     g.drawImage(img, (gw - iw) / 2, (gh - ih) * pic.y, iw, ih);
@@ -72,7 +73,7 @@
       i = y * gw + x; var gx = sm[i + 1] - sm[i - 1], gy = sm[i + gw] - sm[i - gw];
       A[i] = gx * gx - gy * gy; B[i] = 2 * gx * gy; T[i] = gx * gx + gy * gy;
     }
-    [A, B, T].forEach(function (q) { blur(q, gw, gh, 3); blur(q, gw, gh, 3); });
+    [A, B, T].forEach(function (q) { blur(q, gw, gh, pic.fine ? 2 : 3); blur(q, gw, gh, 3); });
     var U = new Float32Array(n), V = new Float32Array(n), C = new Array(n);
     for (i = 0; i < n; i++) {
       x = i % gw; y = i / gw | 0;
@@ -91,14 +92,14 @@
     pic: PICS.starry, warm: 90, maxDpr: 1.5, P: null,
     resize: function () {
       this.g = this.c.getContext('2d'); this.g.scale(this.d, this.d); this.g.lineCap = 'round';
-      this.N = Math.round(Math.min(7500, Math.max(1800, this.w * this.h / 110))); this.slow = 0;
+      this.N = Math.round(Math.min(7500, Math.max(1800, this.w * this.h / 110))); this.N0 = this.N; this.slow = 0;
       this.build();
     },
     build: function () {
       F = img.complete && img.naturalWidth && this.w ? field(this.pic, this.w, this.h) : null;
       if (!F) return;
       img.style.objectPosition = '50% ' + this.pic.y * 100 + '%';
-      this.g.clearRect(0, 0, this.w, this.h); this.P = new Float32Array(this.N * 5);
+      this.g.clearRect(0, 0, this.w, this.h); this.N = Math.round(this.N0 * (this.pic.fine ? 1.5 : 1)); this.P = new Float32Array(this.N * 5);
       for (var i = 0; i < this.N; i++) { this.spawn(i); this.P[i * 5 + 4] *= Math.random(); }
     },
     spawn: function (i) {
@@ -108,7 +109,7 @@
     },
     step: function () {
       if (!F || !this.P) return;
-      var t0 = performance.now(), g = this.g, P = this.P, w = this.w, h = this.h, m = this.m, R = 130, sp = 1.25;
+      var t0 = performance.now(), thin = this.pic.fine ? 0.62 : 1, g = this.g, P = this.P, w = this.w, h = this.h, m = this.m, R = 130, sp = 1.25;
       g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,0.018)'; g.fillRect(0, 0, w, h);
       g.globalCompositeOperation = 'source-over';
       for (var i = 0; i < this.N; i++) {
@@ -117,7 +118,7 @@
         if (m.on) { var dx = x - m.x, dy = y - m.y, r2 = dx * dx + dy * dy; if (r2 < R * R) { var r = Math.sqrt(r2) + 1, f = (1 - r / R) * 2.6; u += -dy / r * f; v += dx / r * f; } }
         u = P[o + 2] * 0.55 + u * 0.45; v = P[o + 3] * 0.55 + v * 0.45;
         var nx = x + u * sp, ny = y + v * sp; P[o + 2] = u; P[o + 3] = v;
-        g.strokeStyle = F.C[k]; g.lineWidth = i % 7 === 0 ? 2.6 : i % 3 === 0 ? 1.6 : 1; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke();
+        g.strokeStyle = F.C[k]; g.lineWidth = (i % 7 === 0 ? 2.6 : i % 3 === 0 ? 1.6 : 1) * thin; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke();
         P[o] = nx; P[o + 1] = ny;
         if (--P[o + 4] < 0 || nx < 0 || ny < 0 || nx >= w || ny >= h) this.spawn(i);
       }
@@ -134,10 +135,12 @@
   document.querySelectorAll('[data-src]').forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll('[data-src]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      flow.pic = PICS[b.dataset.src]; F = null; img.alt = flow.pic.alt; img.src = flow.pic.src; about();
+      flow.pic = PICS[b.dataset.src]; F = null; img.alt = flow.pic.alt; img.src = flow.pic.src; about(); mixIt();
     };
   });
-  on('mix', 'oninput', function () { var v = this.value / 100; img.style.opacity = v; flow.c.style.opacity = 1 - v * v; });
+  // a face needs a trace of the picture under the lines (base); paintings don't
+  function mixIt() { if (!$('mix')) return; var v = $('mix').value / 100; img.style.opacity = Math.max(v, flow.pic.base || 0); flow.c.style.opacity = 1 - v * v; }
+  on('mix', 'oninput', mixIt);
 
   /* ---------- contour lines (marching squares) shared by plates 2 and 5 ---------- */
   function contour(g, A, w, h, sx, sy, lv) {
