@@ -484,3 +484,44 @@ body { font-family: var(--sans); font-size: 16px; }
 .callout { max-width: 230px; letter-spacing: 0; font-size: 12px; margin-left: -10px; } .readout { background: var(--chip); padding: 4px 12px; margin-left: -12px; align-self: flex-start; }
 /* phones: the CV button comes before the numbers so it is on the first screen; compact 3D labels */
 @media (max-width: 700px) { #home .stats { order: 1; } #home .hint { order: 2; } .callout { font-size: 11.5px; letter-spacing: 0; max-width: 230px; } }
+
+/* Calm text column. One soft veil of paper sits behind the words (over the contour lines and particles), so text needs no boxes.
+   One reading typeface in sentence case; the typewriter face is left for 3D labels and chart axes. */
+.screen::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: min(56rem, 78vw); pointer-events: none;
+  background: linear-gradient(90deg, rgba(240, 236, 226, 0.94) 0, rgba(240, 236, 226, 0.9) 48%, rgba(240, 236, 226, 0) 100%); }
+#experience::before, #more::before, #about::before { width: min(92rem, 100vw); background: linear-gradient(90deg, rgba(240, 236, 226, 0.94) 0, rgba(240, 236, 226, 0.92) 74%, rgba(240, 236, 226, 0) 100%); }
+.screen { gap: 18px; padding-left: max(clamp(24px, 4vw, 64px), env(safe-area-inset-left, 0px)); }
+.screen > * { max-width: 33rem; }
+.lede, .meta, .screen > .meta, .hello .meta, .readout, .dial, .stats div, .idx, .tl-item, .list, #readout, .contact, .jobs { background: none; }
+.lede, .meta, .screen > .meta, .hello .meta, .readout, .hello .lede, .dial { padding-inline: 0; margin-left: 0; }
+.bar, .meta, .readout, .lens, .lens button, .brk, .cvbtn, .rail a span, .tabs button, .dial label, .legend, .folder-tab, .sheet-meta, .sheet-meta p, .sheet-top, .tl-item .yr, .list .yr, .row .n, #menu, .pop summary, .contact.end .copy, .hob .hob-meta, .et .copy, h3, .hint, .counter, #readout .rname, .cap b, .bench-wrap .lab { font-family: var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.bar { font-size: 16px; background: rgba(240, 236, 226, 0.96); } .bar nav { gap: 26px; } .bar .name { background: none; color: var(--ink); padding: 0; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.pop summary, #menu { font-size: 16px; padding: 7px 16px; font-weight: 500; background: var(--ink); color: var(--paper); }
+.pop .card { font-size: 16px; }
+.lede, .hello .lede { font-size: 19px; line-height: 1.5; text-wrap: pretty; }
+.meta { font-size: 16px; line-height: 1.45; } .meta i { font-style: normal; }
+.readout { font-size: 16px; font-weight: 600; } .fine { font-size: 15px; line-height: 1.5; }
+.dial label { font-size: 16px; } .legend { font-size: 15px; font-variant-numeric: tabular-nums; }
+h3 { font-size: 18px; font-weight: 700; } .counter { font-size: 16px; font-weight: 500; }
+.stats { gap: 20px; } .stats div { padding: 0; } .stats b { font-size: 30px; } .stats span { font-size: 15px; line-height: 1.4; }
+.brk, .cvbtn, .lens button, .contact.end .copy, .et .copy { font-size: 16px; font-weight: 500; padding: 9px 18px; border: 1px solid var(--ink); background: transparent; }
+.cvtop, .contact.end .copy, .et .copy, .lens button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .brk:hover, .brk:focus-visible, .cvbtn:hover { background: var(--ink); color: var(--paper); }
+.screen > .brk { margin-top: 4px; } .tl-item .brk { padding: 6px 14px; } .pop .card .brk { border: 0; padding: 0; }
+.hint { font-size: 15px; gap: 22px; } #replay, #edition { font: 500 15px var(--sans); letter-spacing: 0; text-transform: none; background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; } #replay:hover, #edition:hover { color: var(--rose); }
+.tabs button { font-size: 16px; font-weight: 500; padding: 9px 16px 8px; } .tabs button[aria-selected="true"] { font-weight: 700; padding-bottom: 9px; } .folder-tab { font-size: 16px; } .tabs button .count, .folder-tab .count { font-size: 13px; }
+.row { padding: 13px 10px; font-size: 16px; } .row .ctx, .tl-item .role { font-size: 16px; } .tl-item { padding-block: 16px; } .tl-item .res { font-size: 17px; } .tl-item .yr { font-weight: 500; color: var(--ink-soft); }
+.cap, .bench-wrap .cap { font-size: 16px; line-height: 1.5; } .sheet-top, .sheet-meta, #sheet .sheet-meta p { font-size: 16px !important; } #sheet p, #sheet li { font-size: 18px; } .chips span { font-size: 15px; letter-spacing: 0; padding: 3px 10px; }
+@media (max-width: 700px) {
+  .screen::before { width: 100%; background: linear-gradient(180deg, rgba(240, 236, 226, 0) 26vh, rgba(240, 236, 226, 0.92) 40vh); }
+  #home::before { background: linear-gradient(180deg, rgba(240, 236, 226, 0) 24vh, rgba(240, 236, 226, 0.92) 36vh); }
+  #experience::before, #more::before, #about::before { width: 100%; background: rgba(240, 236, 226, 0.92); }
+  .screen { padding-left: 24px; } .lede, .hello .lede { font-size: 17px; } #replay, #edition { display: inline-block; } #replay[hidden] { display: none; }
+  .bar nav { font-size: 18px; } .tabs button { font-size: 15px; padding: 8px 11px 7px; }
+}
+.screen:not(#experience):not(#more):not(#about)::before { width: min(47rem, 66vw); }
+.bar { padding-left: max(clamp(24px, 4vw, 64px), env(safe-area-inset-left, 0px)); }
+.lede, .meta, .readout { padding-block: 0 !important; }
+.stats { grid-template-columns: repeat(3, minmax(min-content, 1fr)); gap: 18px 24px; } .stats b { font-size: 25px; }
+.cap b { font-size: 17px !important; }
+@media (max-width: 700px) { .screen:not(#experience):not(#more):not(#about)::before { width: 100%; } .bar { padding-left: 24px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats b { font-size: 24px; } .actions { gap: 10px; } .actions .cvbtn, .actions .lens button { padding-inline: 12px; } }

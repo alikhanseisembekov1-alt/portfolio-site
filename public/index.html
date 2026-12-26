@@ -23,11 +23,11 @@
 
 <header class="bar">
   <a class="name" href="#home">Alikhan Seisembekov</a>
-  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">[ Menu ]</button>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav aria-label="Sections" id="nav">
     <a href="#fet">Work</a><a href="#experience">Experience</a><a href="/art">Art</a><a href="#about">Skills</a>
     <details class="pop" id="contact-pop">
-      <summary>[ Contact ]</summary>
+      <summary>Contact</summary>
       <div class="card">
         <span class="sel" id="mail">alikhanseisembekov1@gmail.com</span>
         <button type="button" class="brk" id="copy-mail">Copy email</button>
@@ -45,7 +45,7 @@
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
   <div class="sheet-in">
-    <div class="sheet-top"><span class="meta" id="sheet-kicker"></span><div class="sheet-nav"><button type="button" class="brk" id="sheet-prev">[ ← Prev ]</button><button type="button" class="brk" id="sheet-next">[ Next → ]</button><button type="button" class="brk" id="sheet-close">[ Close ]</button></div></div>
+    <div class="sheet-top"><span class="meta" id="sheet-kicker"></span><div class="sheet-nav"><button type="button" class="brk" id="sheet-prev">← Prev</button><button type="button" class="brk" id="sheet-next">Next →</button><button type="button" class="brk" id="sheet-close">Close</button></div></div>
     <h2 id="sheet-title"></h2>
     <div class="sheet-grid"><div class="sheet-col" id="sheet-main"></div><div class="sheet-col" id="sheet-side"></div></div>
     <div class="sheet-meta" id="sheet-meta"></div>
@@ -441,7 +441,7 @@
         <img class="pic tall" src="/assets/img/headshot.jpg" alt="Alikhan Seisembekov, smiling, wearing glasses and a navy blazer in a bright corridor">
       </figure>
       <div class="hello-txt">
-        <p class="meta">Toronto, ON<br><i>MEng Materials Science and Engineering | University of Toronto | 2027</i></p>
+        <p class="meta">Toronto, ON<br><i>MEng Materials Science and Engineering, University of Toronto, 2027</i></p>
         <p class="lede r">I build nanowire biosensors, analyse recordings from human neurons, and write AI agents that read the materials literature.</p>
         <p class="lede i">18 months of co-op R&amp;D in medical devices, optics and battery materials. I build and test sensors, automate measurements, and ship analysis pipelines.</p>
       </div>
@@ -463,20 +463,20 @@
         <button type="button" id="lens-industry" aria-pressed="false">Industry</button>
       </div>
       <a class="cvbtn cvtop r" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Open my CV</a><a class="cvbtn cvtop i" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Open my CV</a>
-      <a class="brk" href="#experience">[ Experience and education ]</a>
+      <a class="brk" href="#experience">Experience and education</a>
     </div>
-    <p class="hint">[ scroll ]</p>
+    <p class="hint"><span>Scroll to explore</span><button type="button" id="replay" hidden>Replay intro</button><button type="button" id="edition" title="Change how the particles and photos shine">Shimmer: foil</button></p>
   </section>
 
   <section class="screen" id="fet">
-    <div class="counter">[ 01 / 05 ]</div>
+    <div class="counter">01 / 05</div>
     <h2>InAs NANOWIRE FET SENSOR</h2>
-    <p class="meta">Sep 2026 – present<br><i>Ruda Group | University of Toronto</i></p>
+    <p class="meta">Sep 2026 – present<br><i>Ruda Group, University of Toronto</i></p>
     <p class="lede r">A single semiconductor nanowire between two metal contacts. Molecules that land on the wire shift its current, so the device reads chemistry as an electrical signal.</p>
     <p class="lede i">Hands-on cleanroom fabrication: nanowire drop-casting, optical inspection and bilayer photolithography, backed by 50+ ISFET sensors built to ISO 13485 at FluidAI Medical.</p>
-    <p class="readout r">STATUS: FABRICATION IN PROGRESS · MD SIMULATIONS OF THE INTERFACE</p>
-    <p class="readout i">PHOTOLITHOGRAPHY · DEVICE TEST · PYTHON ANALYSIS</p>
-    <button type="button" class="brk" data-case="fet">[ Learn more ]</button>
+    <p class="readout r">Fabrication in progress, with MD simulations of the interface</p>
+    <p class="readout i">Photolithography, device test, Python analysis</p>
+    <button type="button" class="brk" data-case="fet">Learn more</button>
     <figure class="photo pin" style="--rot: 3deg">
       <div class="pic slot">Photo slot<br>Micrograph of your drop-cast nanowires, once the group agrees</div>
       <figcaption>Optical micrograph · scale bar</figcaption>
@@ -484,9 +484,9 @@
   </section>
 
   <section class="screen" id="dbs">
-    <div class="counter">[ 02 / 05 ]</div>
+    <div class="counter">02 / 05</div>
     <h2>DEEP BRAIN STIMULATION</h2>
-    <p class="meta">Oct 2026 – present · Neuromodulation course, U of T<br><i>Human microelectrode recordings | Milosevic et al. 2021 dataset</i></p>
+    <p class="meta">Oct 2026 – present · Neuromodulation course, U of T<br><i>Human microelectrode recordings, Milosevic et al. 2021 dataset</i></p>
     <p class="lede r">The same electrical pulse quiets some brain regions and excites others. I rebuilt the spike-detection pipeline to measure how each region responds as stimulation speeds up.</p>
     <p class="lede i">A Python pipeline that cleans stimulation artifacts, fixes mislabelled files and turns 749 raw recordings into per-neuron firing rates.</p>
     <div class="dial">
@@ -494,9 +494,9 @@
       <input type="range" id="stim-freq" min="0" max="8" step="1" value="5">
       <div class="legend" id="dbs-read"></div>
     </div>
-    <p class="readout">115 NEURONS · 749 RECORDINGS · 1–100 Hz</p>
+    <p class="readout">115 neurons, 749 recordings, 1–100 Hz</p>
     <p class="fine">The neurons flash at rates scaled from my results: median firing rate as a share of baseline, for the 61 neurons that have a baseline recording.</p>
-    <button type="button" class="brk" data-case="dbs">[ Learn more ]</button>
+    <button type="button" class="brk" data-case="dbs">Learn more</button>
     <figure class="photo pin chart" style="--rot: -2deg">
       <svg class="pic plot" id="dbs-chart" viewBox="0 0 300 225" role="img" aria-label="Line chart of median firing rate as a percentage of baseline at nine stimulation frequencies from 1 to 100 hertz. STN and SNr fall to 12 and 6 percent at 100 hertz. Vim and Rt rise."></svg>
       <figcaption>Median firing rate, % of baseline · my analysis</figcaption>
@@ -504,13 +504,13 @@
   </section>
 
   <section class="screen" id="agent">
-    <div class="counter">[ 03 / 05 ]</div>
+    <div class="counter">03 / 05</div>
     <h2>MAGNETIC-MATERIALS AGENT</h2>
-    <p class="meta">Sep 2026 – present · Visiting Researcher, Natural Resources Canada<br><i>LangGraph · Claude API | with Prof. Vahid Attari</i></p>
+    <p class="meta">Sep 2026 – present · Visiting Researcher, Natural Resources Canada<br><i>With Prof. Vahid Attari. Built with LangGraph and the Claude API</i></p>
     <p class="lede r">An AI agent that reads magnet papers and pulls out the numbers that matter, then checks them against physics before trusting them.</p>
     <p class="lede i">A multi-step LLM pipeline with structured outputs, automated validation and an accuracy benchmark, version-controlled on GitHub.</p>
-    <p class="readout">FAULT-INJECTION PILOT: 87.5% → 100% ACCURACY</p>
-    <button type="button" class="brk" data-case="agent">[ Learn more ]</button>
+    <p class="readout">87.5% → 100% accuracy in a fault-injection pilot</p>
+    <button type="button" class="brk" data-case="agent">Learn more</button>
     <figure class="photo pin" style="--rot: 2.5deg">
       <div class="pic slot">Photo slot<br>Screenshot of the graph in LangSmith Studio</div>
       <figcaption>Extractor graph · validator loop</figcaption>
@@ -518,24 +518,24 @@
   </section>
 
   <section class="screen" id="wires">
-    <div class="counter">[ 04 / 05 ]</div>
+    <div class="counter">04 / 05</div>
     <h2>MULTI-SEGMENT METAL NANOWIRES</h2>
-    <p class="meta">Fall 2025<br><i>NE 454D Nanomaterials Lab | University of Waterloo</i></p>
+    <p class="meta">Fall 2025<br><i>NE 454D Nanomaterials Lab, University of Waterloo</i></p>
     <p class="lede r">Eight metal segments grown one after another inside 200 nm pores. Each segment's length is set by counting the electrical charge passed.</p>
     <p class="lede i">Template electrodeposition with charge-based process control, selective etching for release, and SEM checks against the design.</p>
-    <p class="readout">15–20 µm LONG · 200–250 nm WIDE · Ag–Pd–Au–Ni</p>
-    <button type="button" class="brk" data-case="wires">[ Learn more ]</button>
+    <p class="readout">15–20 µm long, 200–250 nm wide, Ag–Pd–Au–Ni</p>
+    <button type="button" class="brk" data-case="wires">Learn more</button>
     <figure class="photo pin poly gallery" style="--rot: -2.5deg" data-set="wires"></figure>
   </section>
 
   <section class="screen" id="lenia">
-    <div class="counter">[ 05 / 05 ]</div>
+    <div class="counter">05 / 05</div>
     <h2>EVOLVING ARTIFICIAL LIFE</h2>
-    <p class="meta">Winter 2026<br><i>Independent paper | University of Waterloo</i></p>
+    <p class="meta">Winter 2026<br><i>Independent paper, University of Waterloo</i></p>
     <p class="lede r">Lenia is a continuous cousin of Conway's Game of Life. I evolved its rules until random noise grew into target shapes, then tested whether those shapes could heal.</p>
     <p class="lede i">An FFT-accelerated simulation and an evolutionary search over seven parameters, written from scratch in Python.</p>
-    <p class="readout">FITNESS 0.28 → 0.72 IN 60–80 GENERATIONS</p>
-    <button type="button" class="brk" data-case="lenia">[ Learn more ]</button>
+    <p class="readout">Fitness 0.28 → 0.72 in 60–80 generations</p>
+    <button type="button" class="brk" data-case="lenia">Learn more</button>
     <figure class="photo pin" style="--rot: 3deg">
       <video class="pic sq" id="lenia-vid" src="/assets/video/lenia.mp4" poster="/assets/img/lenia-poster.jpg" muted loop playsinline autoplay aria-label="Animation of a Lenia world: random noise settles into a field of stable ring-shaped organisms"></video>
       <figcaption>My simulation · rings forming from noise</figcaption>
@@ -546,18 +546,18 @@
     <h2>EXPERIENCE AND EDUCATION</h2>
     <p class="lede">Eighteen months of co-op R&amp;D across medical devices, optics and battery materials, between two engineering degrees. Open a file for the details and a diagram of the work.</p>
     <div class="tl" id="timeline">
-      <div class="tl-item"><span class="yr">2026–27</span><span><b>University of Toronto</b><span class="role">Master of Engineering, Materials Science and Engineering</span></span><span class="res">Deep learning, machine learning, biomaterials, neuromodulation</span><button type="button" class="brk" data-case="uoft">[ Open file ]</button></div>
-      <div class="tl-item wk"><span class="yr">2026–</span><span><b>Natural Resources Canada</b><span class="role">Visiting Researcher · with Prof. Vahid Attari</span></span><span class="res"><strong>87.5% → 100%</strong>agent accuracy in a pilot</span><button type="button" class="brk" data-case="agent">[ Open file ]</button></div>
-      <div class="tl-item wk"><span class="yr">2025</span><span><b>Christie Digital</b><span class="role">Optical Engineering Co-op · Kitchener</span></span><span class="res"><strong>100+</strong>thermal test cycles analysed for projector focus drift</span><button type="button" class="brk" data-case="christie">[ Open file ]</button></div>
-      <div class="tl-item wk"><span class="yr">2023–24</span><span><b>FluidAI Medical</b><span class="role">R&amp;D Engineering Associate · Kitchener</span></span><span class="res"><strong>66%</strong>less sensor calibration time</span><button type="button" class="brk" data-case="fluidai">[ Open file ]</button></div>
-      <div class="tl-item wk"><span class="yr">2023</span><span><b>Institute of Batteries</b><span class="role">Research Assistant · Astana</span></span><span class="res"><strong>50+</strong>cells built and tested, cycle life up 15%</span><button type="button" class="brk" data-case="batteries">[ Open file ]</button></div>
-      <div class="tl-item wk"><span class="yr">2022</span><span><b>Toronto Transit Commission</b><span class="role">Access Control Administrator · Toronto</span></span><span class="res"><strong>5,000+</strong>accounts covered by automated access reviews</span><button type="button" class="brk" data-case="ttc">[ Open file ]</button></div>
-      <div class="tl-item"><span class="yr">2021–26</span><span><b>University of Waterloo</b><span class="role">BASc Nanotechnology Engineering, co-op</span></span><span class="res">Specializations in AI and cognitive systems, and nano-biosystems</span><button type="button" class="brk" data-case="waterloo">[ Open file ]</button></div>
+      <div class="tl-item"><span class="yr">2026–27</span><span><b>University of Toronto</b><span class="role">Master of Engineering, Materials Science and Engineering</span></span><span class="res">Deep learning, machine learning, biomaterials, neuromodulation</span><button type="button" class="brk" data-case="uoft">Open file</button></div>
+      <div class="tl-item wk"><span class="yr">2026–</span><span><b>Natural Resources Canada</b><span class="role">Visiting Researcher · with Prof. Vahid Attari</span></span><span class="res"><strong>87.5% → 100%</strong>agent accuracy in a pilot</span><button type="button" class="brk" data-case="agent">Open file</button></div>
+      <div class="tl-item wk"><span class="yr">2025</span><span><b>Christie Digital</b><span class="role">Optical Engineering Co-op · Kitchener</span></span><span class="res"><strong>100+</strong>thermal test cycles analysed for projector focus drift</span><button type="button" class="brk" data-case="christie">Open file</button></div>
+      <div class="tl-item wk"><span class="yr">2023–24</span><span><b>FluidAI Medical</b><span class="role">R&amp;D Engineering Associate · Kitchener</span></span><span class="res"><strong>66%</strong>less sensor calibration time</span><button type="button" class="brk" data-case="fluidai">Open file</button></div>
+      <div class="tl-item wk"><span class="yr">2023</span><span><b>Institute of Batteries</b><span class="role">Research Assistant · Astana</span></span><span class="res"><strong>50+</strong>cells built and tested, cycle life up 15%</span><button type="button" class="brk" data-case="batteries">Open file</button></div>
+      <div class="tl-item wk"><span class="yr">2022</span><span><b>Toronto Transit Commission</b><span class="role">Access Control Administrator · Toronto</span></span><span class="res"><strong>5,000+</strong>accounts covered by automated access reviews</span><button type="button" class="brk" data-case="ttc">Open file</button></div>
+      <div class="tl-item"><span class="yr">2021–26</span><span><b>University of Waterloo</b><span class="role">BASc Nanotechnology Engineering, co-op</span></span><span class="res">Specializations in AI and cognitive systems, and nano-biosystems</span><button type="button" class="brk" data-case="waterloo">Open file</button></div>
     </div>
   </section>
 
   <section class="screen" id="more">
-    <div class="counter">[ INDEX ]</div>
+    <div class="counter"></div>
     <h2>EVERYTHING ELSE</h2>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="Index folders">
@@ -625,7 +625,7 @@
           <h3>Piano</h3>
           <p class="hob-meta">Learning · two months in</p>
           <p>Started from zero two months ago. Still at the stage where both hands at once is the hard part.</p>
-          <p class="hob-try">Tap the keys. <button type="button" class="brk" id="piano-play">[ Play a scale ]</button></p>
+          <p class="hob-try">Tap the keys. <button type="button" class="brk" id="piano-play">Play a scale</button></p>
         </article>
         <article class="hob">
           <svg class="hob-art" viewBox="0 0 292 140" role="img" aria-label="A stick figure doing pull-ups on a bar, rising and lowering in a loop.">
@@ -648,8 +648,8 @@
           <p>You hear a C first, then a mystery note. Find it on the keyboard. Ten notes a round.</p>
           <div class="et" id="et">
             <div class="et-top">
-              <button type="button" class="copy" id="et-go">[ Start ]</button>
-              <button type="button" class="brk" id="et-again" disabled>[ Hear it again ]</button>
+              <button type="button" class="copy" id="et-go">Start</button>
+              <button type="button" class="brk" id="et-again" disabled>Hear it again</button>
               <label class="et-lvl"><input type="checkbox" id="et-sharps"> Include sharps</label>
               <span class="et-score" id="et-score" aria-live="polite">Score 0 / 0 · streak 0</span>
             </div>
@@ -665,7 +665,7 @@
       <h3>Competitions and honours</h3>
       <ul class="list">
         <li><span class="yr">2024</span><span><b>Engineering hackathon.</b> Built an ESP32-controlled robotic arm with grappling control.</span></li>
-        <li><span class="yr">2023</span><span><b>Toyota Innovation Challenge.</b> Deep-learning vision model for part inspection, driving a robotic sticker applicator. <button type="button" class="brk" data-case="toyota">[ Open file ]</button></span></li>
+        <li><span class="yr">2023</span><span><b>Toyota Innovation Challenge.</b> Deep-learning vision model for part inspection, driving a robotic sticker applicator. <button type="button" class="brk" data-case="toyota">Open file</button></span></li>
         <li><span class="yr">2022</span><span><b>University of Waterloo President's Scholarship.</b></span></li>
         <li><span class="yr">2020</span><span><b>Esotero Business Competition, 4th place.</b></span></li>
       </ul>
@@ -738,13 +738,13 @@
       <p class="big">Open to R&amp;D internships and full-time roles.</p>
       <p class="sub">Also considering PhD positions.</p>
       <div class="acts">
-        <button type="button" class="copy" id="copy-end">[ Copy email ]</button>
+        <button type="button" class="copy" id="copy-end">Copy email</button>
         <a class="sel" href="mailto:alikhanseisembekov1@gmail.com">alikhanseisembekov1@gmail.com</a>
       </div>
       <span class="links"><a href="https://www.linkedin.com/in/alikhan-seisembekov-81874521a">LinkedIn</a> · <a href="https://github.com/alikhanseisembekov1-alt">GitHub</a></span>
-      <span class="cvdl"><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">[ CV · Research ]</a><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">[ CV · Industry R&amp;D ]</a></span>
+      <span class="cvdl"><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">CV · Research</a><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">CV · Industry R&amp;D</a></span>
     </div>
-      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#home">Back to top</a><span class="foot-tools"><button type="button" id="replay" hidden>[ Replay intro ]</button><button type="button" id="edition" aria-label="Change shimmer style">[ Foil ]</button></span></p>
+      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#home">Back to top</a></p>
   </section>
 </main>
 
