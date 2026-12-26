@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving pictures | Alikhan Seisembekov</title>
+<meta name="claude:search" content="An art page from a personal portfolio. Classic paintings and a microscope image are redrawn by thousands of moving lines, followed by four interactive drawings about a nanowire, firing neurons, sputtered metal and artificial life. Black gallery layout with thin grid frames and one strong colour per picture. Generative art, creative coding, flow field.">
+<meta name="description" content="Old paintings and research ideas, drawn live by code. An art page by Alikhan Seisembekov.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Moving pictures | Alikhan Seisembekov">
+<meta property="og:image" content="https://portfolio-site-theta-ebon.vercel.app/assets/img/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/art/art.css">
+</head>
+<body>
+<header>
+  <a href="/" data-home>Alikhan Seisembekov</a>
+  <nav><a href="/#fet" data-home>Work</a><a href="/#about" data-home>Contact</a><button type="button" id="pause" aria-pressed="false">Pause motion</button></nav>
+</header>
+
+<main>
+<section class="plate hero" id="flow" aria-label="Paintings redrawn by moving lines">
+  <div class="pic"><img id="flow-img" alt="The Starry Night by Vincent van Gogh" src="assets/art/starry-night.jpg"><canvas aria-hidden="true"></canvas></div>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="strip">
+    <div><h1>Moving pictures</h1>
+    <p>Old paintings and ideas from my research, drawn live by code. Move over a picture to stir it.</p></div>
+    <div class="tools">
+      <div class="picks" role="group" aria-label="Choose a picture">
+        <button type="button" data-src="starry" aria-pressed="true">The Starry Night</button>
+        <button type="button" data-src="wave" aria-pressed="false">The Great Wave</button>
+        <button type="button" data-src="wires" aria-pressed="false">My nanowires</button>
+      </div>
+      <label class="range"><span>Lines</span><input type="range" id="mix" min="0" max="100" value="0" aria-label="Fade from moving lines to the original picture"><span>Original</span></label>
+    </div>
+    <p class="about" id="flow-about"></p>
+  </div>
+</section>
+
+<section class="plate wire" id="wire">
+  <div class="pic"><canvas role="img" aria-label="Contour lines of electric potential around a nanowire, bending around charged molecules"></canvas></div>
+  <div class="strip">
+    <div><h2>Around a wire</h2><p>A nanowire sensor feels every charge that comes near it. Each line joins points of equal potential. You are holding a charge: bring it to the wire.</p></div>
+    <div class="tools"><button type="button" id="flip">Flip the charge</button></div>
+  </div>
+</section>
+
+<div class="pair">
+<section class="plate spikes" id="spikes">
+  <div class="pic"><canvas role="img" aria-label="Fourteen rows of neurons firing"></canvas></div>
+  <div class="strip">
+    <div><h2>Same pulse, two answers</h2><p>One electrical pulse quiets some brain regions and excites others. The top rows go silent, the bottom rows speed up.</p></div>
+    <div class="tools"><button type="button" id="pulse">Send a pulse</button></div>
+  </div>
+</section>
+<section class="plate sput" id="sput">
+  <div class="pic"><canvas role="img" aria-label="Atoms falling from a metal target and building a film in layers"></canvas></div>
+  <div class="strip">
+    <div><h2>A film, atom by atom</h2><p>Atoms leave the target, bounce off gas and settle. Every line in the film is an older surface.</p></div>
+    <div class="tools"><label class="range"><span>Less gas</span><input type="range" id="gas" min="0" max="100" value="30" aria-label="Amount of gas"><span>More gas</span></label></div>
+  </div>
+</section>
+</div>
+
+<section class="plate life" id="life">
+  <div class="pic"><canvas role="img" aria-label="Living contour shapes that grow, split and merge"></canvas></div>
+  <div class="strip">
+    <div><h2>Weather that is alive</h2><p>Lenia is a continuous cousin of the Game of Life. One rule, repeated, turns noise into shapes that hold together. Draw on it to add more.</p></div>
+    <div class="tools"><button type="button" id="seed">Start again from noise</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Vincent van Gogh, <i>The Starry Night</i>, 1889. Katsushika Hokusai, <i>Under the Wave off Kanagawa</i>, about 1831. Both are in the public domain.</p>
+  <p>The nanowire picture is an electron micrograph from my own project, with colour added. The other four are illustrations of the ideas, not measured data.</p>
+  <p><a href="/" data-home>Back to the main site</a></p>
+</footer>
+<script src="assets/art/art.js"></script>
+</body>
+</html>

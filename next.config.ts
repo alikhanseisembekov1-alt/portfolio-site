@@ -7,7 +7,10 @@ const oldRoutes = ["/research", "/projects", "/experience", "/blog", "/blog/:slu
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/index.html" }],
+      beforeFiles: [
+        { source: "/", destination: "/index.html" },
+        { source: "/art", destination: "/art.html" },
+      ],
       afterFiles: [],
       fallback: [],
     };
