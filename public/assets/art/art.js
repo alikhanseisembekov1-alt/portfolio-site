@@ -2,14 +2,16 @@
    the plates on screen. With reduced motion, plates are worked forward a little and then held still. */
 (function () {
   'use strict';
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, paused = still, plates = [];
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, paused = still, plates = [], SITE = document.documentElement.dataset.site || ''; // SITE is set only on previews, where the main page has another address
   var pauseBtn = document.getElementById('pause');
   function $(id) { return document.getElementById(id); }
-  function label() { pauseBtn.textContent = paused ? 'Play motion' : 'Pause motion'; pauseBtn.setAttribute('aria-pressed', String(paused)); }
+  function on(id, ev, fn) { var e = $(id); if (e) e[ev] = fn; }
+  function label() { if (!pauseBtn) return; pauseBtn.textContent = paused ? 'Play motion' : 'Pause motion'; pauseBtn.setAttribute('aria-pressed', String(paused)); }
   label();
-  pauseBtn.onclick = function () { paused = !paused; label(); };
+  if (pauseBtn) pauseBtn.onclick = function () { paused = !paused; label(); };
 
   function plate(id, p) {
+    if (!$(id)) return p; // the main site shows only the first plate
     var canvas = $(id).querySelector('canvas');
     p.c = canvas; p.seen = false; p.m = { x: 0, y: 0, vx: 0, vy: 0, on: false, down: false };
     function fit() {
@@ -47,7 +49,7 @@
   var PICS = {
     starry: { src: 'assets/art/starry-night.jpg', alt: 'The Starry Night by Vincent van Gogh', y: 0.3, gain: 1.4, about: 'Vincent van Gogh, 1889. The lines follow the direction of his brushstrokes, measured from the picture itself.' },
     wave: { src: 'assets/art/great-wave.jpg', alt: 'The Great Wave by Katsushika Hokusai', y: 0.5, gain: 1.05, about: 'Katsushika Hokusai, about 1831. The same method finds the ribs of the wave and lets them run.' },
-    wires: { src: 'assets/art/nanowires.jpg', alt: 'Electron micrograph of metal nanowires', y: 0.4, tint: true, about: 'Metal nanowires from my own project, seen in an electron microscope. Same method, no painter: the lines run along each wire.' }
+    wires: { src: 'assets/art/nanowires.jpg', alt: 'Electron micrograph of metal nanowires', y: 0.4, tint: true, link: '/#file-wires', about: 'Metal nanowires from my own project, seen in an electron microscope. Same method, no painter: the lines run along each wire.' }
   };
   var img = $('flow-img'), GW = 420, F = null;
   function blur(a, w, h, r) {
@@ -125,15 +127,17 @@
     draw: function () {}
   };
   plate('flow', flow);
+  if (img.dataset.srcLate) new IntersectionObserver(function (es, ob) { if (es[es.length - 1].isIntersecting) { img.src = img.dataset.srcLate; ob.disconnect(); } }, { rootMargin: '600px' }).observe($('flow'));
+  function about() { var e = $('flow-about'); e.textContent = flow.pic.about + ' '; if (flow.pic.link) { var a = document.createElement('a'); a.href = SITE + flow.pic.link; a.textContent = 'See the project'; e.appendChild(a); } }
   img.addEventListener('load', function () { flow.build(); if (paused) flow.hold(); });
-  $('flow-about').textContent = flow.pic.about;
+  if ($('flow-about')) about();
   document.querySelectorAll('[data-src]').forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll('[data-src]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      flow.pic = PICS[b.dataset.src]; F = null; img.alt = flow.pic.alt; img.src = flow.pic.src; $('flow-about').textContent = flow.pic.about;
+      flow.pic = PICS[b.dataset.src]; F = null; img.alt = flow.pic.alt; img.src = flow.pic.src; about();
     };
   });
-  $('mix').oninput = function () { var v = this.value / 100; img.style.opacity = v; flow.c.style.opacity = 1 - v * v; };
+  on('mix', 'oninput', function () { var v = this.value / 100; img.style.opacity = v; flow.c.style.opacity = 1 - v * v; });
 
   /* ---------- contour lines (marching squares) shared by plates 2 and 5 ---------- */
   function contour(g, A, w, h, sx, sy, lv) {
@@ -196,7 +200,7 @@
     }
   };
   plate('wire', wire);
-  $('flip').onclick = function () { wire.sign *= -1; if (paused) wire.draw(); };
+  on('flip', 'onclick', function () { wire.sign *= -1; if (paused) wire.draw(); });
 
   /* ---------- 3. Spikes ---------- */
   var ROWS = 14, spikes = {
@@ -226,7 +230,7 @@
     press: function () { this.since = 0; if (paused) { for (var i = 0; i < 260; i++) this.tick(); } }
   };
   plate('spikes', spikes);
-  $('pulse').onclick = function () { spikes.press(); if (paused) spikes.draw(); };
+  on('pulse', 'onclick', function () { spikes.press(); if (paused) spikes.draw(); });
 
   /* ---------- 4. Sputtered film ---------- */
   var sput = {
@@ -264,7 +268,7 @@
     }
   };
   plate('sput', sput);
-  $('gas').oninput = function () { sput.gas = this.value / 100; if (paused) sput.hold(); };
+  on('gas', 'oninput', function () { sput.gas = this.value / 100; if (paused) sput.hold(); });
 
   /* ---------- 5. Lenia as contour lines ---------- */
   var RAD = 9, K = [], KS = 0;
@@ -301,9 +305,8 @@
     move: function () { if (this.m.down) this.press(); }
   };
   plate('life', life);
-  $('seed').onclick = function () { life.noise(); if (paused) life.draw(); };
+  on('seed', 'onclick', function () { life.noise(); if (paused) life.draw(); });
 
-  // on the shared preview the main site lives at another address
-  if (document.documentElement.dataset.site) document.querySelectorAll('[data-home]').forEach(function (a) { a.href = document.documentElement.dataset.site + a.getAttribute('href'); });
+  document.querySelectorAll('[data-home]').forEach(function (a) { if (SITE) a.href = SITE + a.getAttribute('href'); });
   window.__plates = plates; requestAnimationFrame(frame);
 })();

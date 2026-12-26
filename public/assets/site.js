@@ -6,7 +6,7 @@
   bI.addEventListener('click', function () { setLens('industry'); });
 
   var editions = ['foil', 'polychrome', 'plain'], edVals = [1, 2, 0], edIdx = 0, edVal = 1, edBtn = document.getElementById('edition');
-  function setEdition(k) { edIdx = k; edVal = edVals[k]; docEl.setAttribute('data-edition', editions[k]); edBtn.textContent = '[ ' + editions[k] + ' ]'; }
+  function setEdition(k) { edIdx = k; edVal = edVals[k]; docEl.setAttribute('data-edition', editions[k]); edBtn.textContent = 'Shimmer: ' + editions[k]; }
   edBtn.addEventListener('click', function () { setEdition((edIdx + 1) % 3); });
   setEdition(0);
 
@@ -75,7 +75,7 @@
   var CASES = {
     fet: { meta: [['Status', 'In progress'], ['Role', 'Fabrication and simulation'], ['With', 'Prof. Harry Ruda ; Lucy Su']], title: 'InAs NANOWIRE FET SENSOR', kicker: '01 · Sep 2026 – present · Ruda Group, University of Toronto',
       problem: 'Most biosensors need fluorescent labels and bench instruments. A nanowire transistor can read a binding event directly as a change in current, because nearly all of its atoms sit at the surface.',
-      approach: ['Drop-cast InAs nanowires onto p⁺ Si / SiO₂ (100 nm) substrates and mapped them by optical microscopy.', 'Patterned source and drain contacts by LOR2A / S1811 bilayer photolithography at the Toronto Nanofabrication Centre.', 'Set up molecular-dynamics simulations of the nanowire–electrolyte interface to map the electrostatic potential.'],
+      approach: ['Drop-cast InAs nanowires onto p⁺ Si / SiO₂ (100 nm) substrates and mapped them by optical microscopy.', 'Patterned source and drain contacts by LOR2A / S1811 bilayer photolithography.', 'Set up molecular-dynamics simulations of the nanowire–electrolyte interface to map the electrostatic potential.'],
       result: 'In progress. Nanowires are placed, the contact pattern is exposed, and the first simulations are running.',
       next: '(NH₄)₂S passivation, Ti/Au metallization and lift-off, then wire bonding. After that: pH sensing in PBS and biotin–streptavidin detection, with a PDMS microfluidic flow cell for analyte delivery.',
       stack: ['Photolithography', 'Optical microscopy', 'Molecular dynamics', 'Python'], fig: { tpl: 'tpl-fet', cap: 'The device in cross-section' } },
@@ -220,7 +220,7 @@
   function openLight(src, alt) {
     if (!light) {
       light = el('div', 'light'); light.setAttribute('role', 'dialog'); light.setAttribute('aria-label', 'Full-size image');
-      var lb = el('button', 'brk', '[ Close ]'); lb.type = 'button'; light.appendChild(lb); light.appendChild(el('img'));
+      var lb = el('button', 'brk', 'Close'); lb.type = 'button'; light.appendChild(lb); light.appendChild(el('img'));
       light.addEventListener('click', function () { light.hidden = true; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !light.hidden) { light.hidden = true; e.stopPropagation(); } }, true);
       document.body.appendChild(light);
@@ -275,7 +275,7 @@
     if (!c.fig.set) fig.appendChild(el('figcaption', '', c.fig.cap)); fig.style.setProperty('--rot', '0deg'); sheetSide.appendChild(fig);
     if (c.fig.tpl2) { var f3 = el('figure', 'photo chart'); f3.appendChild(document.getElementById(c.fig.tpl2).content.cloneNode(true)); f3.appendChild(el('figcaption', '', c.fig.cap2)); f3.style.setProperty('--rot', '0deg'); sheetSide.appendChild(f3); }
     if (c.fig.extra || c.fig.extraSrc) { var f2 = el('figure', 'photo chart wide'), i2 = el('img', 'pic free'), s2 = c.fig.extraSrc ? { src: c.fig.extraSrc, alt: c.fig.extraAlt } : document.querySelector(c.fig.extra); i2.src = s2.src; i2.alt = s2.alt; i2.loading = 'lazy';
-      if (c.fig.zoom) { var zb = el('button', 'zoom', '[ View full size ]'); zb.type = 'button'; zb.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.style.cursor = 'zoom-in'; f2.appendChild(zb); } f2.appendChild(i2); f2.appendChild(el('figcaption', '', c.fig.extraCap)); f2.style.setProperty('--rot', '0deg'); sheetMain.appendChild(f2); }
+      if (c.fig.zoom) { var zb = el('button', 'zoom', 'View full size'); zb.type = 'button'; zb.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.style.cursor = 'zoom-in'; f2.appendChild(zb); } f2.appendChild(i2); f2.appendChild(el('figcaption', '', c.fig.extraCap)); f2.style.setProperty('--rot', '0deg'); sheetMain.appendChild(f2); }
     fillMeta(c, c.stack); showSheet(c.kind || 'case', id);
   }
   function closeCase(fromPop) { if (sheet.hidden) return; sheet.hidden = true; sheetNow = null; sheet.classList.remove('in', 'out'); docEl.style.overflow = ''; if (sheetFrom) sheetFrom.focus();
@@ -477,6 +477,8 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-case]'), function (b) { b.addEventListener('click', function () { sheetFrom = b; openCase(b.getAttribute('data-case')); }); });
+  // the whole experience row opens its file, not only the button
+  Array.prototype.forEach.call(document.querySelectorAll('.tl-item'), function (r) { r.addEventListener('click', function (e) { if (!e.target.closest('button, a') && !String(getSelection())) r.querySelector('[data-case]').click(); }); });
   document.getElementById('sheet-close').addEventListener('click', closeCase);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCase(); });
 
@@ -484,7 +486,6 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lite = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   var N = lite ? 6000 : 12000;
-  document.getElementById('hud-n').textContent = (N === 6000 ? '6 000' : '12 000') + ' PARTICLES';
   /* ---------- skills: readout, pin, filters, link to the 3D scenes ---------- */
   var table = document.getElementById('table'), ro = document.getElementById('readout'), tiles = Array.prototype.slice.call(table.querySelectorAll('.tile')), pinned = null;
   var FAMN = { fab: 'Fabrication', chr: 'Characterization', mlx: 'ML and signals', sim: 'Simulation' };
@@ -541,7 +542,7 @@
 
   /* ---------- phone menu ---------- */
   var bar = document.querySelector('.bar'), menuBtn = document.getElementById('menu');
-  function setMenu(o) { bar.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? '[ Close ]' : '[ Menu ]'; }
+  function setMenu(o) { bar.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Close' : 'Menu'; }
   menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('open')); });
   Array.prototype.forEach.call(document.querySelectorAll('#nav > a'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
@@ -660,7 +661,7 @@
       setTimeout(function () { window.pianoTone(target); busy = false; msg.textContent = 'Note ' + (n + 1) + ' of 10. Which key was it?'; }, 900);
     }
     function newQ() { var pool = sh.checked ? NAT.slice(1).concat(SH) : NAT.slice(1); var t; do { t = pool[Math.floor(Math.random() * pool.length)]; } while (t === target && pool.length > 1); target = t; ask(); }
-    go.addEventListener('click', function () { n = 0; right = 0; streak = 0; show(); again.disabled = false; go.textContent = '[ Restart ]'; newQ(); });
+    go.addEventListener('click', function () { n = 0; right = 0; streak = 0; show(); again.disabled = false; go.textContent = 'Restart'; newQ(); });
     again.addEventListener('click', function () { if (target && !lock) ask(); });
     Array.prototype.forEach.call(keys.querySelectorAll('rect'), function (k) {
       k.addEventListener('pointerdown', function (e) {
@@ -671,7 +672,7 @@
         else { streak = 0; flash(nm, 'miss', 700); flash(target, 'ans', 1200); msg.className = 'et-msg bad'; msg.textContent = 'That was ' + LBL[nm] + '. The note was ' + LBL[target] + '.'; setTimeout(function () { window.pianoTone(target); }, 500); }
         if (right > best && n === 10) { best = right; try { localStorage.setItem('etBest', best); } catch (e) {} }
         show();
-        if (n >= 10) { target = null; again.disabled = true; go.textContent = '[ Play again ]'; setTimeout(function () { msg.className = 'et-msg'; msg.textContent = 'Round over: ' + right + ' out of 10. ' + (right >= 8 ? 'Good ears.' : right >= 5 ? 'Getting there.' : 'Try comparing each note to the C.'); }, 1300); }
+        if (n >= 10) { target = null; again.disabled = true; go.textContent = 'Play again'; setTimeout(function () { msg.className = 'et-msg'; msg.textContent = 'Round over: ' + right + ' out of 10. ' + (right >= 8 ? 'Good ears.' : right >= 5 ? 'Getting there.' : 'Try comparing each note to the C.'); }, 1300); }
         else setTimeout(newQ, 1500);
       });
     });
@@ -695,7 +696,7 @@
   var cpy = document.getElementById('copy-end');
   cpy.addEventListener('click', function () {
     var m = 'alikhanseisembekov1@gmail.com';
-    function done() { cpy.textContent = '[ Copied ]'; cpy.classList.add('ok'); setTimeout(function () { cpy.textContent = '[ Copy email ]'; cpy.classList.remove('ok'); }, 1800); }
+    function done() { cpy.textContent = 'Copied'; cpy.classList.add('ok'); setTimeout(function () { cpy.textContent = 'Copy email'; cpy.classList.remove('ok'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(done, function () { window.location.href = 'mailto:' + m; });
     else window.location.href = 'mailto:' + m;
   });
@@ -945,13 +946,15 @@
     PORT = P; SUIT = Sx; return true;
   }
   var intro = { on: false, t0: null }, spin = 0, replayBtn = document.getElementById('replay');
+  // the intro plays the first time the 3D screen comes into view
+  function whenHome(fn) { new IntersectionObserver(function (es, ob) { if (es[es.length - 1].isIntersecting) { ob.disconnect(); fn(); } }, { threshold: 0.6 }).observe(document.getElementById('home')); }
   function startIntro() { if (reduce || !PORT) return; intro.on = true; intro.t0 = null; }
   (function () {
     var img = document.querySelector('.hello img');
-    function go() { if (buildPortrait()) { replayBtn.hidden = false; if (window.scrollY < 10) startIntro(); } }
+    function go() { if (buildPortrait()) { replayBtn.hidden = false; whenHome(startIntro); } }
     if (img && img.complete) go(); else if (img) img.addEventListener('load', go);
   })();
-  replayBtn.addEventListener('click', function () { window.scrollTo(0, 0); pSmooth = 0; startIntro(); });
+  replayBtn.addEventListener('click', function () { document.getElementById('home').scrollIntoView(); pSmooth = 0; startIntro(); });
 
   var mat = new THREE.ShaderMaterial({
     transparent: true, depthTest: false, depthWrite: false,
@@ -1050,7 +1053,6 @@
   /* ---------- frame loop ---------- */
   var secs = Array.prototype.slice.call(document.querySelectorAll('.screen'));
   var W = 1, H = 1, mouse = { x: 0, y: 0, tx: 0, ty: 0 }, pSmooth = 0, time = 0, last = performance.now();
-  var hudPh = document.getElementById('hud-ph'), hudRot = document.getElementById('hud-rot');
   var posX = [1.9, 1.35, 0.6, 1.15, 1.2, 1.6, 3.3, 3.15, 0], posY = [0.35, 0.35, 0.3, 0.5, 0.45, 0.4, -0.2, 0.3, 0],
       rotY = [0, -0.55, 0.2, 0.12, -0.3, 0.1, 1.2, 0.55, 0], rotX = [0.28, 0.28, 0.28, 0.08, 0.3, -0.5, 0.2, 0.35, 0.1], scl = [1, 1, 0.86, 0.9, 0.95, 1, 0.7, 0.62, 1.2];
   function lerpArr(a, seg, t) { return a[seg] + (a[seg + 1] - a[seg]) * t; }
@@ -1075,7 +1077,10 @@
     return 0;
   }
   var tmp = new THREE.Vector3(), skT = 0, lastSk = 0, hT = 0, hPh = 0, hK = 1, skPos = new THREE.Vector3(), skDir = new THREE.Vector3();
+  var frontEl = document.getElementById('front'), drawn = 0;
   function frame(now) {
+    if (drawn > 5 && frontEl && window.scrollY < 4) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen
+    drawn++;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;
     if (!reduce && !intro.on) spin += dt * 0.12;
@@ -1143,9 +1148,6 @@
       c.line.setAttribute('x2', (lx + 4).toFixed(1)); c.line.setAttribute('y2', (ly + 10).toFixed(1));
       c.dot.setAttribute('cx', x.toFixed(1)); c.dot.setAttribute('cy', y.toFixed(1));
     });
-    hudPh.textContent = 'pH ' + (4 + p).toFixed(1);
-    var deg = ((points.rotation.y * 57.2958) % 360 + 360) % 360;
-    hudRot.textContent = 'ROT ' + ('00' + Math.round(deg)).slice(-3) + '°';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
