@@ -25,7 +25,7 @@
   <a class="name" href="#home">Alikhan Seisembekov</a>
   <button type="button" id="menu" aria-expanded="false" aria-controls="nav">[ Menu ]</button>
   <nav aria-label="Sections" id="nav">
-    <a href="#fet">Work</a><a href="#experience">Experience</a><a href="#more" data-tab="notes">Notes</a><a href="#more" data-tab="life">Off the clock</a><a href="/art">Art</a><a href="#about">Skills</a>
+    <a href="#fet">Work</a><a href="#experience">Experience</a><a href="/art">Art</a><a href="#about">Skills</a>
     <details class="pop" id="contact-pop">
       <summary>[ Contact ]</summary>
       <div class="card">
@@ -36,16 +36,8 @@
         <span class="cvs">CV: <a href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Research</a> · <a href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Industry R&amp;D</a></span>
       </div>
     </details>
-    <button type="button" id="replay" hidden>[ Replay intro ]</button>
-    <button type="button" id="edition" aria-label="Change shimmer style">[ Foil ]</button>
   </nav>
 </header>
-
-<div class="hud" aria-hidden="true">
-  <div id="hud-ph">pH 4.0</div>
-  <div id="hud-rot">ROT 000°</div>
-  <div id="hud-n">12 000 PARTICLES</div>
-</div>
 
 <nav class="rail" id="rail" aria-label="Page progress">
   <a href="#home"><span>Home</span></a><a href="#fet"><span>01 Nanowire sensor</span></a><a href="#dbs"><span>02 Brain stimulation</span></a><a href="#agent"><span>03 Materials agent</span></a><a href="#wires"><span>04 Metal nanowires</span></a><a href="#lenia"><span>05 Artificial life</span></a><a href="#experience"><span>Experience</span></a><a href="#more"><span>Index</span></a><a href="#about"><span>Skills and contact</span></a>
@@ -470,7 +462,8 @@
         <button type="button" id="lens-research" aria-pressed="true">Research</button>
         <button type="button" id="lens-industry" aria-pressed="false">Industry</button>
       </div>
-      <a class="brk r" href="#experience">[ Experience and education ]</a><a class="brk i" href="#experience">[ Jump to experience ]</a>
+      <a class="cvbtn cvtop r" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">Open my CV</a><a class="cvbtn cvtop i" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">Open my CV</a>
+      <a class="brk" href="#experience">[ Experience and education ]</a>
     </div>
     <p class="hint">[ scroll ]</p>
   </section>
@@ -686,6 +679,11 @@
       </ul>
     </div>
     </div>
+
+    <a class="art-strip" id="flow" href="/art">
+      <span class="pic"><img id="flow-img" alt="" data-src-late="/assets/art/starry-night.jpg"><canvas aria-hidden="true"></canvas></span>
+      <span class="art-cap"><b>Moving pictures</b><span>Old paintings and my own research, drawn live by code.</span><span class="go">Open the art page</span></span>
+    </a>
   </section>
 
   <section class="screen" id="about">
@@ -746,11 +744,12 @@
       <span class="links"><a href="https://www.linkedin.com/in/alikhan-seisembekov-81874521a">LinkedIn</a> · <a href="https://github.com/alikhanseisembekov1-alt">GitHub</a></span>
       <span class="cvdl"><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Research.pdf" target="_blank" rel="noopener">[ CV · Research ]</a><a class="cvbtn" href="/assets/cv/Seisembekov_CV_Industry.pdf" target="_blank" rel="noopener">[ CV · Industry R&amp;D ]</a></span>
     </div>
-      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#home">Back to top</a></p>
+      <p class="fine foot">© 2026 Alikhan Seisembekov · <a href="#home">Back to top</a><span class="foot-tools"><button type="button" id="replay" hidden>[ Replay intro ]</button><button type="button" id="edition" aria-label="Change shimmer style">[ Foil ]</button></span></p>
   </section>
 </main>
 
 <script src="/assets/vendor/three.min.js"></script>
 <script src="/assets/site.js"></script>
+<script src="/assets/art/art.js" defer></script>
 </body>
 </html>

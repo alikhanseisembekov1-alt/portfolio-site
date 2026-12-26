@@ -1,3 +1,4 @@
+@font-face { font-family: "Host Grotesk"; src: url(art/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
@@ -452,3 +453,34 @@ h1, h2 { transition: text-shadow 0.25s; }
 #sheet .why li::marker { content: "→ "; }
 #sheet .src { margin: 0; font-size: 12.5px; color: var(--ink-soft); }
 #sheet .src a { color: var(--ink); }
+
+/* Reading type: descriptions use Host Grotesk (as on the art page); the typewriter face stays for dates, labels and buttons. */
+:root { --sans: "Host Grotesk", "Helvetica Neue", Arial, sans-serif; --chip: rgba(238, 234, 223, 0.93); }
+body { font-family: var(--sans); font-size: 16px; }
+.bar, .meta, .readout, .counter, .lens, .brk, .cvbtn, .callout, .rail, .tabs, .dial label, .legend, .folder-tab, .sheet-meta, .sheet-top, .tl-item .yr, .list .yr, .row .n, .loader, #edition, #replay, .contact.end .copy, .hob .hob-meta, .et .copy { font-family: var(--mono); }
+.lede { font-size: 17px; line-height: 1.5; padding: 8px 12px; margin-left: -12px; }
+.hello .lede { font-size: 17px; }
+.fine { font-size: 14px; } .stats span { font-size: 14px; }
+.row { font-size: 15px; } .row b { font-size: 19px; } .row .ctx, .tl-item .role { font-style: normal; font-size: 15px; } .row .res { font-weight: 500; }
+.tl-item .res { font-size: 16px; } .list { font-size: 16px; } .tile .nm { font-size: 13px !important; } .photo figcaption { font-size: 13px; letter-spacing: 0; }
+.callout { font-size: 12.5px; } #readout .rfam, #readout .rused > *, #readout .rname { font-size: 14px; } .contact.end .sub, .contact.end .links { font-size: 16px; }
+#sheet p, #sheet li { font-size: 17px; line-height: 1.55; } #sheet .why, #sheet .src { font-size: 15px; } #sheet .sheet-meta p { font-size: 13px !important; }
+.cvtop { background: var(--ink); color: var(--paper); padding: 9px 16px; } .cvtop:hover { background: var(--violet); }
+
+/* Photos sit straight, with square corner handles like the pictures on the art page. */
+.photo { --rot: 0deg !important; border: 1px solid var(--ink); box-shadow: none; padding: 12px 12px 10px;
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 8px 8px, linear-gradient(var(--ink), var(--ink)) 100% 0 / 8px 8px, linear-gradient(var(--ink), var(--ink)) 0 100% / 8px 8px, linear-gradient(var(--ink), var(--ink)) 100% 100% / 8px 8px, var(--card); background-repeat: no-repeat; }
+
+.art-strip { position: relative; display: block; margin-top: 36px; background: #000; color: #fff; text-decoration: none; border: 1px solid #000; }
+#more > .art-strip { max-width: none; }
+.art-strip::before, .art-strip::after { content: ""; position: absolute; z-index: 2; top: -5px; width: 9px; height: 9px; background: var(--gold); } .art-strip::before { left: -5px; } .art-strip::after { right: -5px; }
+.art-strip .pic { position: relative; display: block; height: clamp(200px, 34vh, 340px); overflow: hidden; }
+.art-strip .pic > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .art-strip img { object-fit: cover; opacity: 0; }
+.art-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 18px 22px 20px; }
+.art-cap b { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; } .art-cap .go { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
+.art-strip:hover .go { text-decoration-thickness: 2px; } .art-strip:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .foot-tools { margin-left: auto; display: flex; gap: 8px; }
+@media (max-width: 700px) { .art-cap .go { margin-left: 0; } .hello .lede { font-size: 16px; } }
+.callout { max-width: 230px; } .readout { background: var(--chip); padding: 4px 12px; margin-left: -12px; align-self: flex-start; }
+/* phones: the CV button comes before the numbers so it is on the first screen; compact 3D labels */
+@media (max-width: 700px) { #home .stats { order: 1; } #home .hint { order: 2; } .callout { font-size: 11.5px; letter-spacing: 0; max-width: 230px; } }

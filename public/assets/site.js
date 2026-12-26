@@ -484,7 +484,6 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lite = window.innerWidth < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   var N = lite ? 6000 : 12000;
-  document.getElementById('hud-n').textContent = (N === 6000 ? '6 000' : '12 000') + ' PARTICLES';
   /* ---------- skills: readout, pin, filters, link to the 3D scenes ---------- */
   var table = document.getElementById('table'), ro = document.getElementById('readout'), tiles = Array.prototype.slice.call(table.querySelectorAll('.tile')), pinned = null;
   var FAMN = { fab: 'Fabrication', chr: 'Characterization', mlx: 'ML and signals', sim: 'Simulation' };
@@ -1050,7 +1049,6 @@
   /* ---------- frame loop ---------- */
   var secs = Array.prototype.slice.call(document.querySelectorAll('.screen'));
   var W = 1, H = 1, mouse = { x: 0, y: 0, tx: 0, ty: 0 }, pSmooth = 0, time = 0, last = performance.now();
-  var hudPh = document.getElementById('hud-ph'), hudRot = document.getElementById('hud-rot');
   var posX = [1.9, 1.35, 0.6, 1.15, 1.2, 1.6, 3.3, 3.15, 0], posY = [0.35, 0.35, 0.3, 0.5, 0.45, 0.4, -0.2, 0.3, 0],
       rotY = [0, -0.55, 0.2, 0.12, -0.3, 0.1, 1.2, 0.55, 0], rotX = [0.28, 0.28, 0.28, 0.08, 0.3, -0.5, 0.2, 0.35, 0.1], scl = [1, 1, 0.86, 0.9, 0.95, 1, 0.7, 0.62, 1.2];
   function lerpArr(a, seg, t) { return a[seg] + (a[seg + 1] - a[seg]) * t; }
@@ -1143,9 +1141,6 @@
       c.line.setAttribute('x2', (lx + 4).toFixed(1)); c.line.setAttribute('y2', (ly + 10).toFixed(1));
       c.dot.setAttribute('cx', x.toFixed(1)); c.dot.setAttribute('cy', y.toFixed(1));
     });
-    hudPh.textContent = 'pH ' + (4 + p).toFixed(1);
-    var deg = ((points.rotation.y * 57.2958) % 360 + 360) % 360;
-    hudRot.textContent = 'ROT ' + ('00' + Math.round(deg)).slice(-3) + '°';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
