@@ -38,7 +38,7 @@
       var lab = sv('text', { x: R + 6, y: Y(r.v[8]) + 3 }, svg, r.k); lab.style.fill = r.c; lab.style.fontWeight = '700';
     });
   }
-  var freqEl = document.getElementById('stim-freq'), freqOut = document.getElementById('stim-out'), dbsRead = document.getElementById('dbs-read'), dbsChart = document.getElementById('dbs-chart');
+  var freqEl = document.getElementById('stim-freq'), freqOut = document.getElementById('stim-out'), dbsRead = document.getElementById('dbs-read'), dbsChart = document.getElementById('dbs-chart'), dbsDial = document.querySelector('#dbs-kit .dial');
   var freq = 20, freqIdx = 5, rates = [1, 1, 1, 1];
   function setFreq(i) {
     freqIdx = i; freq = DBS.freqs[i]; freqOut.textContent = freq + ' Hz';
@@ -79,7 +79,7 @@
       result: 'In progress. Nanowires are placed, the contact pattern is exposed, and the first simulations are running.',
       next: '(NH₄)₂S passivation, Ti/Au metallization and lift-off, then wire bonding. After that: pH sensing in PBS and biotin–streptavidin detection, with a PDMS microfluidic flow cell for analyte delivery.',
       stack: ['Photolithography', 'Optical microscopy', 'Molecular dynamics', 'Python'], fig: { tpl: 'tpl-fet', cap: 'The device in cross-section' } },
-    dbs: { meta: [['Status', 'Analysis done ; validation ongoing'], ['Role', 'Methods and analysis, group project'], ['Course', 'Neuromodulation, University of Toronto'], ['Data', 'Milosevic et al. 2021']], title: 'DEEP BRAIN STIMULATION', kicker: '02 · Course project · Oct 2026 – present · Milosevic et al. 2021 dataset',
+    dbs: { meta: [['Status', 'Analysis done ; validation ongoing'], ['Role', 'Methods and analysis, group project'], ['Course', 'Neuromodulation, University of Toronto'], ['Data', 'Milosevic et al. 2021']], title: 'DEEP BRAIN STIMULATION', kicker: 'Course project · Oct 2026 – present · Milosevic et al. 2021 dataset',
       problem: 'Deep brain stimulation treats Parkinson’s disease and tremor, yet the same pulse suppresses neurons in some nuclei and excites them in others. Working out why starts with single-neuron firing rates across stimulation frequencies.',
       approach: ['Read 749 Spike2 recordings of 115 neurons (STN, SNr, Vim, Rt) with Python and Neo.', 'Detected spikes by threshold, blanking the stimulation artifact after each pulse.', 'Corrected mislabelled stimulation frequencies and flagged unusable files.', 'Wrote a 16-source review of DBS mechanisms to frame follow-on modelling.'],
       result: '737 of 749 files were usable. At 100 Hz, median firing fell to 12% of baseline in STN and 6% in SNr, while Vim and Rt rose with frequency.',
@@ -126,7 +126,7 @@
       approach: ['Worked four co-op terms: optics at Christie Digital, medical sensors at FluidAI, battery materials at the Institute of Batteries and IT at the TTC.', 'Led the capstone team on a self-healing dental composite.', 'Built a carbon-nanomaterial supercapacitor and a PDMS microfluidic reactor for gold nanoparticles in the fourth-year labs.', 'Wrote an independent paper on evolving artificial life in Lenia.', 'Wrote a Monte Carlo sputter-deposition simulator with Waterloo Hacker Fab, and compared shielding nanomaterials on the Waterloo Rocketry payload team.'],
       result: 'Degree conferred in October 2026.', next: '',
       stack: ['Cleanroom fabrication', 'Microfluidics', 'Python', 'Characterization'], fig: { tpl: 'tpl-uw', cap: 'A sketch of the nanotechnology building' } },
-    capstone: { heads: ['The problem', 'What we did', 'Result'], meta: [['Status', 'Done'], ['Role', 'Team lead, team of three'], ['Where', 'Nanotechnology Engineering, University of Waterloo'], ['Consultant', 'Dr. Leonardo Simon']], title: 'SELF-HEALING DENTAL COMPOSITE', kicker: 'Capstone · 2024–26 · University of Waterloo',
+    capstone: { heads: ['The problem', 'What we did', 'Result'], meta: [['Status', 'Done'], ['Role', 'Team lead, team of three'], ['Where', 'Nanotechnology Engineering, University of Waterloo'], ['Consultant', 'Dr. Leonardo Simon']], title: 'SELF-HEALING DENTAL COMPOSITE', kicker: '02 · Capstone · 2024–26 · University of Waterloo',
       problem: 'Dental fillings fail when small cracks grow under chewing and temperature swings. We set out to make a filling resin that repairs those cracks itself. Microcapsules of liquid healing agent sit in the resin, break open when a crack passes through them, and the liquid hardens in the gap.',
       approach: ['Made poly(urea-formaldehyde) microcapsules filled with TEGDMA healing agent, over nine synthesis runs.', 'Mixed the capsules at 15 wt% into a UV-cured BisGMA/TEGDMA resin, over seven resin iterations.', 'Imaged the capsules by SEM, measured thermal stability by DSC, and ran compression and scratch tests on cured bars.', 'Wrote a Python model of capsules and a crack inside a resin cube, to estimate how much healing liquid a crack releases.'],
       result: 'Capsules about 40 µm across formed, and the shell stayed stable to about 260 °C, well above the 150 °C target. The model predicted that a narrow crack fills at about 8% capsules by volume. We could not measure healing efficiency, because the bars broke through during pre-cracking, and compressive strength was far below target (0.26 MPa against 225 MPa). A run with double the EMA concentration formed no capsules.',
@@ -187,7 +187,7 @@
     return fig;
   }
   Array.prototype.forEach.call(document.querySelectorAll('figure[data-set]'), function (f) { buildSet(f, f.getAttribute('data-set')); });
-  var sheetMeta = document.getElementById('sheet-meta'), sheetNow = null, ORDER = { 'case': ['fet', 'dbs', 'agent', 'wires', 'lenia', 'breakout', 'capstone', 'organoid', 'sputter', 'toyota'], job: ['uoft', 'christie', 'fluidai', 'batteries', 'ttc', 'waterloo'], note: ['sem', 'eis', 'xrd', 'dls', 'qd', 'spion', 'afm', 'frontier'] };
+  var sheetMeta = document.getElementById('sheet-meta'), sheetNow = null, ORDER = { 'case': ['fet', 'capstone', 'agent', 'wires', 'lenia', 'breakout', 'dbs', 'organoid', 'sputter', 'toyota'], job: ['uoft', 'christie', 'fluidai', 'batteries', 'ttc', 'waterloo'], note: ['sem', 'eis', 'xrd', 'dls', 'qd', 'spion', 'afm', 'frontier'] };
   function fillMeta(c, stack) {
     sheetMeta.textContent = '';
     (c.meta || []).concat(stack ? [['Stack', stack.join(' ; ')]] : []).forEach(function (m) { var p = el('p'); p.appendChild(el('b', '', m[0])); p.appendChild(document.createTextNode(' : ' + m[1])); sheetMeta.appendChild(p); });
@@ -255,9 +255,11 @@
   }
   document.getElementById('sheet-prev').addEventListener('click', function () { stepSheet(-1); });
   document.getElementById('sheet-next').addEventListener('click', function () { stepSheet(1); });
-  document.addEventListener('keydown', function (e) { if (sheet.hidden) return; if (e.key === 'ArrowRight') stepSheet(1); if (e.key === 'ArrowLeft') stepSheet(-1); });
+  document.addEventListener('keydown', function (e) { if (sheet.hidden || e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') stepSheet(1); if (e.key === 'ArrowLeft') stepSheet(-1); });
+  var hero = null;
+  function dropHero() { if (hero) { hero.remove(); hero = null; } }
   function openCase(id) {
-    var c = CASES[id]; if (!c) return;
+    var c = CASES[id]; if (!c) return; dropHero();
     document.getElementById('sheet-title').textContent = c.title; document.getElementById('sheet-kicker').textContent = c.kicker;
     sheetMain.textContent = ''; sheetSide.textContent = '';
     var hd = c.heads || ['The problem', 'What I did', 'Result'];
@@ -277,8 +279,12 @@
     if (c.fig.extra || c.fig.extraSrc) { var f2 = el('figure', 'photo chart wide'), i2 = el('img', 'pic free'), s2 = c.fig.extraSrc ? { src: c.fig.extraSrc, alt: c.fig.extraAlt } : document.querySelector(c.fig.extra); i2.src = s2.src; i2.alt = s2.alt; i2.loading = 'lazy';
       if (c.fig.zoom) { var zb = el('button', 'zoom', 'View full size'); zb.type = 'button'; zb.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.style.cursor = 'zoom-in'; f2.appendChild(zb); } f2.appendChild(i2); f2.appendChild(el('figcaption', '', c.fig.extraCap)); f2.style.setProperty('--rot', '0deg'); sheetMain.appendChild(f2); }
     fillMeta(c, c.stack); showSheet(c.kind || 'case', id);
+    if (id === 'dbs') { // the 3D neurons, with the frequency slider under them
+      hero = el('div', 'brain'); var bs = el('div', 'brain-stage'); hero.appendChild(bs); hero.appendChild(dbsDial); hero.appendChild(el('p', 'fine', 'Move the slider: the neurons flash at rates scaled from my results (median firing rate, % of baseline). Drag to turn the model.'));
+      sheetMain.parentNode.parentNode.insertBefore(hero, sheetMain.parentNode); if (!window.mountBrain || !window.mountBrain(bs, function () { return { freq: freq, rates: rates }; })) bs.remove();
+    }
   }
-  function closeCase(fromPop) { if (sheet.hidden) return; sheet.hidden = true; sheetNow = null; sheet.classList.remove('in', 'out'); docEl.style.overflow = ''; if (sheetFrom) sheetFrom.focus();
+  function closeCase(fromPop) { if (sheet.hidden) return; sheet.hidden = true; sheetNow = null; dropHero(); sheet.classList.remove('in', 'out'); docEl.style.overflow = ''; if (sheetFrom) sheetFrom.focus();
     try { if (fromPop !== true && /^#(file|note)-/.test(location.hash)) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); } } catch (e) {} }
   var NOTES = {
     sem: { meta: [['Filed', 'Characterization'], ['Used in', 'Metal nanowires ; microcapsules ; battery cathodes']], title: 'HOW A SCANNING ELECTRON MICROSCOPE WORKS', kicker: 'Field note 01 · Characterization',
@@ -422,7 +428,7 @@
       ],
       side: [ { tpl: 'tpl-dls', cap: 'Top: the DLS set-up. Middle: flicker by size. Bottom: gold’s plasmon peak.' } ] }
   };
-  function openNote(id) {
+  function openNote(id) { dropHero();
     var c = NOTES[id]; if (!c) return;
     document.getElementById('sheet-title').textContent = c.title; document.getElementById('sheet-kicker').textContent = c.kicker;
     sheetMain.textContent = ''; sheetSide.textContent = '';
@@ -489,9 +495,9 @@
   /* ---------- skills: readout, pin, filters, link to the 3D scenes ---------- */
   var table = document.getElementById('table'), ro = document.getElementById('readout'), tiles = Array.prototype.slice.call(table.querySelectorAll('.tile')), pinned = null;
   var FAMN = { fab: 'Fabrication', chr: 'Characterization', mlx: 'ML and signals', sim: 'Simulation' };
-  var CASEN = { fet: 'Nanowire FET', dbs: 'DBS recordings', agent: 'Materials agent', wires: 'Metal nanowires', lenia: 'Artificial life', batteries: 'Institute of Batteries', christie: 'Christie Digital', fluidai: 'FluidAI Medical' };
+  var CASEN = { fet: 'Nanowire FET', dbs: 'DBS recordings', capstone: 'Dental composite', agent: 'Materials agent', wires: 'Metal nanowires', lenia: 'Artificial life', batteries: 'Institute of Batteries', christie: 'Christie Digital', fluidai: 'FluidAI Medical' };
   var NOTEN = { sem: 'SEM explainer', eis: 'EIS and CV explainer', dls: 'DLS explainer' };
-  var SHAPE_OF = { fet: 1, dbs: 2, agent: 3, wires: 4, lenia: 5 };
+  var SHAPE_OF = { fet: 1, capstone: 2, agent: 3, wires: 4, lenia: 5 };
   window.skillShape = 0;
   function famOf(t) { return ['fab', 'chr', 'mlx', 'sim'].filter(function (f) { return t.classList.contains(f); })[0]; }
   function goTarget(g) {
@@ -782,7 +788,6 @@
   function hex(h) { var c = new THREE.Color(h); return [c.r, c.g, c.b]; }
   var INK = hex('#231f3d'), SLATE = hex('#7d7a9c'), OXIDE = hex('#9a8fb5'), GOLD = hex('#a8771a'), WIRE = hex('#0b6d76'), ROSE = hex('#b8456a'),
       TEAL = hex('#0e7c7b'), SOFT = hex('#4a4568'), SILVER = hex('#8b95a6'), PALL = hex('#6a5aa8'), NICK = hex('#3f7f66'), VIO = hex('#5b4a9c'), PLUM = hex('#6b3fa0');
-  var RCOL = [ROSE, PLUM, TEAL, GOLD];
   function shape(fill) {
     var s = { pos: new Float32Array(N * 3), col: new Float32Array(N * 3), aux: new Float32Array(N * 3), foil: new Float32Array(N) };
     for (var i = 0; i < N; i++) {
@@ -793,20 +798,13 @@
   }
   function onSphere(c, r) { var t = rr(0, 6.2832), p = Math.acos(rr(-1, 1)); return [c[0] + r * Math.sin(p) * Math.cos(t), c[1] + r * Math.sin(p) * Math.sin(t), c[2] + r * Math.cos(p)]; }
 
-  var somas = [[-1.35, 0.35, 0.2], [1.25, 0.6, -0.3], [-0.85, -0.95, 0.4], [0.95, -0.85, 0.2], [0.1, -1.4, -0.4]], types = [0, 2, 1, 3, 0], tip = [0, 0.25, 0], branches = [];
-  somas.forEach(function (s, k) {
-    for (var b = 0; b < 6; b++) {
-      var dir = b === 0 ? [tip[0] - s[0], tip[1] - s[1], tip[2] - s[2]] : [rr(-1, 1), rr(-1, 1), rr(-1, 1)];
-      var len = Math.hypot(dir[0], dir[1], dir[2]) || 1; dir = [dir[0] / len, dir[1] / len, dir[2] / len];
-      var pts = [], p = s.slice(), steps = b === 0 ? Math.floor(len / 0.04 * 0.82) : 34;
-      for (var j = 0; j < steps; j++) {
-        if (b !== 0) { dir[0] += rr(-0.28, 0.28); dir[1] += rr(-0.28, 0.28); dir[2] += rr(-0.28, 0.28); var l = Math.hypot(dir[0], dir[1], dir[2]); dir = [dir[0] / l, dir[1] / l, dir[2] / l]; }
-        p = [p[0] + dir[0] * 0.04, p[1] + dir[1] * 0.04, p[2] + dir[2] * 0.04]; pts.push(p);
-      }
-      branches.push({ k: k, pts: pts });
-    }
-  });
-
+  /* resin block: capsules on a loose grid, and a crack running down through it */
+  function crackX(y, z) { return 0.12 + 0.16 * Math.sin(y * 5.2 + 0.6) + 0.06 * Math.sin(y * 13.0 + z * 4.0) + 0.05 * Math.sin(z * 7.0); }
+  var caps = [];
+  for (var cx = 0; cx < 5; cx++) for (var cy = 0; cy < 3; cy++) for (var cz = 0; cz < 2; cz++) {
+    var cp = [-1.38 + cx * 0.69 + rr(-0.12, 0.12), -0.6 + cy * 0.6 + rr(-0.09, 0.09), -0.38 + cz * 0.76 + rr(-0.1, 0.1)], cr = rr(0.13, 0.2);
+    caps.push({ c: cp, r: cr, open: cp[1] > -0.5 && Math.abs(cp[0] - crackX(cp[1], cp[2])) < cr + 0.06 });
+  }
   var nodes = [[-0.55, 0, 0], [0.35, 0, 0], [1.25, 0, 0], [2.1, 0, 0]];
   var segs = [[8, SILVER], [3, PALL], [1, GOLD], [1, NICK], [2, SILVER], [1, GOLD], [1, NICK], [2, PALL]];
   function metalAt(fr) { var acc = 0; for (var k = 0; k < segs.length; k++) { acc += segs[k][0] / 19; if (fr <= acc) return segs[k][1]; } return PALL; }
@@ -830,12 +828,22 @@
       if (u < 0.78) { var a = rr(0, 6.2832); return { p: [rr(-1.0, 1.0), -0.38 + Math.sin(a) * 0.07, Math.cos(a) * 0.07], c: WIRE, f: 0.8 }; }
       return { p: [rr(-0.62, 0.62), -0.2 + Math.pow(rnd(), 1.6) * 1.25, rr(-0.5, 0.5)], c: ROSE, a: [1, 0, 0], f: 0.2 };
     }),
-    /* 2 electrode + neurons */
+    /* 2 self-healing composite */
     shape(function (i, u) {
-      if (u < 0.10) { var a = rr(0, 6.2832), y = rr(0.25, 2.3), r = y < 0.5 ? 0.055 * (y - 0.25) / 0.25 : 0.055; return { p: [Math.cos(a) * r, y, Math.sin(a) * r], c: INK, a: [3, 0, 0], f: 0.6 }; }
-      if (u < 0.45) { var k = Math.floor(rnd() * 5); return { p: onSphere(somas[k], 0.2 * (0.85 + 0.15 * rnd())), c: RCOL[types[k]], a: [2, k, types[k]], f: 0.25 }; }
-      var br = branches[Math.floor(rnd() * branches.length)], pt = br.pts[Math.floor(rnd() * br.pts.length)];
-      return { p: [pt[0] + rr(-0.012, 0.012), pt[1] + rr(-0.012, 0.012), pt[2] + rr(-0.012, 0.012)], c: RCOL[types[br.k]], a: [2, br.k, types[br.k]], f: 0.1 };
+      var X = 1.75, Y = 0.98, Z = 0.8;
+      if (u < 0.16) { // edges of the block
+        var ax = Math.floor(rnd() * 3), s1 = rnd() < 0.5 ? -1 : 1, s2 = rnd() < 0.5 ? -1 : 1, t = rr(-1, 1);
+        return { p: ax === 0 ? [t * X, s1 * Y, s2 * Z] : ax === 1 ? [s1 * X, t * Y, s2 * Z] : [s1 * X, s2 * Y, t * Z], c: SLATE, f: 0.2 };
+      }
+      if (u < 0.24) return { p: [rr(-X, X), rr(-Y, Y), rr(-Z, Z)], c: OXIDE, f: 0.05 };
+      if (u < 0.72) { // capsule shells; the ones on the crack are broken open
+        var k = caps[Math.floor(rnd() * caps.length)], q = onSphere(k.c, k.r);
+        if (k.open && Math.abs(q[0] - crackX(q[1], q[2])) < 0.07) q = onSphere(k.c, k.r * rr(0.2, 0.8));
+        return { p: q, c: k.open ? TEAL : GOLD, f: k.open ? 0.6 : 0.45 };
+      }
+      var y = Y - Math.pow(rnd(), 0.8) * 1.62, z = rr(-Z, Z), w = 0.075 * (y + 0.66) / 1.64; // the crack narrows towards its tip
+      if (u < 0.87) return { p: [crackX(y, z) + (rnd() < 0.5 ? -1 : 1) * w, y, z], c: ROSE, f: 0.3 };
+      y = rr(-0.45, 0.62); w = 0.075 * (y + 0.66) / 1.64; return { p: [crackX(y, z) + rr(-w, w), y, z], c: TEAL, a: [3, 0, 0], f: 0.7 }; // healing liquid moving in
     }),
     /* 3 agent: pages -> node graph with a validator loop */
     shape(function (i, u) {
@@ -1024,11 +1032,10 @@
     { s: 1, at: [1.3, -0.16, 0.2], dx: 60, dy: -90, t: 'Source / drain contacts', d: 'bilayer photolithography', wide: true },
     { s: 1, at: [-1.7, -0.5, 0.9], dx: -70, dy: 70, t: 'p⁺ Si / SiO₂ back gate', d: '100 nm oxide', wide: true },
     { s: 1, at: [0.3, 0.55, 0], dx: 90, dy: -40, t: 'Analyte', d: 'pH, biotin–streptavidin' },
-    { s: 2, at: [0, 1.6, 0], dx: 70, dy: -30, t: 'Stimulating electrode', d: '100 µA pulses, 1–100 Hz' },
-    { s: 2, at: somas[0], dx: -70, dy: -60, t: 'STN', d: '' },
-    { s: 2, at: somas[1], dx: 60, dy: -20, t: 'Vim', d: '' },
-    { s: 2, at: somas[2], dx: -80, dy: 30, t: 'SNr', d: '' },
-    { s: 2, at: somas[3], dx: 60, dy: -50, t: 'Rt', d: '' },
+    { s: 2, at: caps[24].c, dx: 40, dy: -120, t: 'Capsule', d: 'about 40 µm wide' },
+    { s: 2, at: [crackX(0.9, 0.8), 0.9, 0.8], dx: -110, dy: -90, t: 'Crack', d: 'breaks capsules open' },
+    { s: 2, at: [crackX(-0.2, 0.8), -0.2, 0.8], dx: -190, dy: 120, t: 'Healing liquid', d: 'flows into the gap', wide: true },
+    { s: 2, at: [1.75, -0.98, 0.8], dx: -250, dy: 50, t: 'Dental resin', d: 'cured with UV light', wide: true },
     { s: 3, at: [-1.75, 0.35, 0], dx: -60, dy: -90, t: 'Papers', d: 'text, tables, figures' },
     { s: 3, at: nodes[1], dx: -50, dy: -110, t: 'Extractor', d: 'Ms, Hc, (BH)max as JSON', wide: true },
     { s: 3, at: nodes[2], dx: 30, dy: -90, t: 'Physics validator', d: 'Mr ≤ Ms, units, quotes' },
@@ -1053,8 +1060,8 @@
   /* ---------- frame loop ---------- */
   var secs = Array.prototype.slice.call(document.querySelectorAll('.screen'));
   var W = 1, H = 1, mouse = { x: 0, y: 0, tx: 0, ty: 0 }, pSmooth = 0, time = 0, last = performance.now();
-  var posX = [1.9, 1.35, 0.6, 1.15, 1.2, 1.6, 3.3, 3.15, 0], posY = [0.35, 0.35, 0.3, 0.5, 0.45, 0.4, -0.2, 0.3, 0],
-      rotY = [0, -0.55, 0.2, 0.12, -0.3, 0.1, 1.2, 0.55, 0], rotX = [0.28, 0.28, 0.28, 0.08, 0.3, -0.5, 0.2, 0.35, 0.1], scl = [1, 1, 0.86, 0.9, 0.95, 1, 0.7, 0.62, 1.2];
+  var posX = [1.9, 1.35, 1.25, 1.15, 1.2, 1.6, 3.3, 3.15, 0], posY = [0.35, 0.35, 0.62, 0.5, 0.45, 0.4, -0.2, 0.3, 0],
+      rotY = [0, -0.55, 0.2, 0.12, -0.3, 0.1, 1.2, 0.55, 0], rotX = [0.28, 0.28, 0.28, 0.08, 0.3, -0.5, 0.2, 0.35, 0.1], scl = [1, 1, 0.78, 0.9, 0.95, 1, 0.7, 0.62, 1.2];
   function lerpArr(a, seg, t) { return a[seg] + (a[seg + 1] - a[seg]) * t; }
   function resize() {
     W = window.innerWidth; H = window.innerHeight;
@@ -1079,7 +1086,7 @@
   var tmp = new THREE.Vector3(), skT = 0, lastSk = 0, hT = 0, hPh = 0, hK = 1, skPos = new THREE.Vector3(), skDir = new THREE.Vector3();
   var frontEl = document.getElementById('front'), drawn = 0;
   function frame(now) {
-    if (drawn > 5 && frontEl && window.scrollY < 4) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen
+    if (drawn > 5 && ((frontEl && window.scrollY < 4) || !sheet.hidden)) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen or an open page
     drawn++;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;

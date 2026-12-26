@@ -40,7 +40,7 @@
 </header>
 
 <nav class="rail" id="rail" aria-label="Page progress">
-  <a href="#home"><span>Home</span></a><a href="#fet"><span>01 Nanowire sensor</span></a><a href="#dbs"><span>02 Brain stimulation</span></a><a href="#agent"><span>03 Materials agent</span></a><a href="#wires"><span>04 Metal nanowires</span></a><a href="#lenia"><span>05 Artificial life</span></a><a href="#experience"><span>Experience</span></a><a href="#more"><span>Index</span></a><a href="#about"><span>Skills and contact</span></a>
+  <a href="#home"><span>Home</span></a><a href="#fet"><span>01 Nanowire sensor</span></a><a href="#capstone"><span>02 Dental composite</span></a><a href="#agent"><span>03 Materials agent</span></a><a href="#wires"><span>04 Metal nanowires</span></a><a href="#lenia"><span>05 Artificial life</span></a><a href="#experience"><span>Experience</span></a><a href="#more"><span>Index</span></a><a href="#about"><span>Skills and contact</span></a>
 </nav>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
@@ -495,25 +495,26 @@
     </figure>
   </section>
 
-  <section class="screen" id="dbs">
+  <section class="screen" id="capstone">
     <div class="counter">02 / 05</div>
-    <h2>DEEP BRAIN STIMULATION</h2>
-    <p class="meta">Oct 2026 – present · Neuromodulation course, U of T<br><i>Human microelectrode recordings, Milosevic et al. 2021 dataset</i></p>
-    <p class="lede r">The same electrical pulse quiets some brain regions and excites others. I rebuilt the spike-detection pipeline to measure how each region responds as stimulation speeds up.</p>
-    <p class="lede i">A Python pipeline that cleans stimulation artifacts, fixes mislabelled files and turns 749 raw recordings into per-neuron firing rates.</p>
+    <h2>SELF-HEALING DENTAL COMPOSITE</h2>
+    <p class="meta">2024–26 · Capstone project, team lead<br><i>Nanotechnology Engineering, University of Waterloo</i></p>
+    <p class="lede r">A dental filling designed to repair its own cracks. Tiny capsules of liquid sit in the resin. When a crack reaches them they break open, and the liquid is meant to harden in the gap.</p>
+    <p class="lede i">I led a team of three through nine capsule syntheses and seven resin versions, then tested the material with electron microscopy, thermal analysis, compression and scratch tests.</p>
+    <p class="readout">Capsules about 40 µm wide, stable to about 260 °C</p>
+    <button type="button" class="brk" data-case="capstone">Learn more</button>
+    <figure class="photo pin poly gallery" data-set="capstone"></figure>
+  </section>
+
+  <!-- slider and chart for the brain stimulation file; site.js moves the slider into the opened page -->
+  <div id="dbs-kit" hidden>
     <div class="dial">
       <label for="stim-freq"><span>Stimulation frequency</span><span id="stim-out">20 Hz</span></label>
       <input type="range" id="stim-freq" min="0" max="8" step="1" value="5">
       <div class="legend" id="dbs-read"></div>
     </div>
-    <p class="readout">115 neurons, 749 recordings, 1–100 Hz</p>
-    <p class="fine">The neurons flash at rates scaled from my results: median firing rate as a share of baseline, for the 61 neurons that have a baseline recording.</p>
-    <button type="button" class="brk" data-case="dbs">Learn more</button>
-    <figure class="photo pin chart" style="--rot: -2deg">
-      <svg class="pic plot" id="dbs-chart" viewBox="0 0 300 225" role="img" aria-label="Line chart of median firing rate as a percentage of baseline at nine stimulation frequencies from 1 to 100 hertz. STN and SNr fall to 12 and 6 percent at 100 hertz. Vim and Rt rise."></svg>
-      <figcaption>Median firing rate, % of baseline · my analysis</figcaption>
-    </figure>
-  </section>
+    <svg class="pic plot" id="dbs-chart" viewBox="0 0 300 225" role="img" aria-label="Line chart of median firing rate as a percentage of baseline at nine stimulation frequencies from 1 to 100 hertz. STN and SNr fall to 12 and 6 percent at 100 hertz. Vim and Rt rise."></svg>
+  </div>
 
   <section class="screen" id="agent">
     <div class="counter">03 / 05</div>
@@ -585,7 +586,7 @@
       <h3>More projects</h3>
       <div class="idx">
         <button type="button" class="row note" data-case="breakout"><span class="n">06</span><b>Learning to play: reinforcement vs. imitation learning on Atari Breakout</b><span class="ctx">MIE1517 Deep Learning · U of T · Fall 2026</span><span class="res">PyTorch · team of 4 · in progress · file →</span></button>
-        <button type="button" class="row note" data-case="capstone"><span class="n">07</span><b>Self-healing dental composite</b><span class="ctx">Capstone, team lead · Waterloo · 2024–26</span><span class="res">~40 µm microcapsules · photos and poster · file →</span></button>
+        <button type="button" class="row note" data-case="dbs"><span class="n">07</span><b>Deep brain stimulation: how neurons respond</b><span class="ctx">Neuromodulation course · U of T · Fall 2026</span><span class="res">115 neurons · 749 recordings · file →</span></button>
         <button type="button" class="row note" data-note="eis"><span class="n">08</span><b>Carbon nanomaterial supercapacitor</b><span class="ctx">NE 455D lab · Waterloo · Winter 2026</span><span class="res">92 F/g · ESR 1.4 Ω · 3.2 Wh/kg · note →</span></button>
         <button type="button" class="row note" data-note="dls"><span class="n">09</span><b>PDMS microfluidic reactor for gold nanoparticles</b><span class="ctx">NE 454C lab · Waterloo · Fall 2025</span><span class="res">33–50 nm particles by DLS · note →</span></button>
         <button type="button" class="row note" data-case="organoid"><span class="n">10</span><b>Brain organoid-on-chip: review and proposal</b><span class="ctx">NE 487 Microfluidics · Waterloo · Winter 2026</span><span class="res">Dual-gradient SHH/WNT device concept · file →</span></button>
@@ -720,7 +721,7 @@
         <button type="button" class="tile mlx" data-go="case:dbs|case:agent|case:lenia|case:fluidai" data-used="Every project on this page"><span class="sym">Py</span><span class="nm">Python</span></button>
         <button type="button" class="tile sim" data-go="case:fet" data-used="Nanowire–electrolyte interface · Ruda Group"><span class="sym">Md</span><span class="nm">Molecular dynamics</span></button>
         <button type="button" class="tile sim" data-used="Sputter deposition simulator · Waterloo Hacker Fab"><span class="sym">Mc</span><span class="nm">Monte Carlo</span></button>
-        <button type="button" class="tile sim" data-used="Self-healing dental composite · capstone"><span class="sym">Cm</span><span class="nm">COMSOL</span></button>
+        <button type="button" class="tile sim" data-go="case:capstone" data-used="Self-healing dental composite · capstone"><span class="sym">Cm</span><span class="nm">COMSOL</span></button>
       </div>
       <div class="legend" id="fams" role="group" aria-label="Filter skills by family">
         <button type="button" data-fam="fab" aria-pressed="false"><span class="dot" style="background:var(--gold)"></span>Fabrication</button>
@@ -762,6 +763,7 @@
 
 <script src="/assets/front.js"></script>
 <script src="/assets/vendor/three.min.js"></script>
+<script src="/assets/brain.js"></script>
 <script src="/assets/site.js"></script>
 <script src="/assets/art/art.js" defer></script>
 <script src="/assets/nature.js" defer></script>
