@@ -1,12 +1,12 @@
-/* Nature layer: branches, trees, grass, falling leaves and small birds, drawn in ink on one canvas over the page.
-   Nothing is drawn on the front screen. Items are anchored to page elements; birds perch on branches and photo
-   frames and fly off when the cursor comes near. The canvas ignores the pointer, so everything under it still works. */
+/* Nature layer: branches, trees, grass and small birds, drawn in ink on one canvas over the page.
+   Nothing is drawn on the front screen. Items are anchored to page elements; pen-drawn birds sit on branches and
+   photo frames. The canvas ignores the pointer, so everything under it still works. */
 (function () {
   'use strict';
   var home = document.getElementById('home'); if (!home) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = document.createElement('canvas'), g = cv.getContext('2d'), TAU = Math.PI * 2;
   cv.id = 'nature'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-  var INK = '#2f3b33', LEAF = ['#5f8a63', '#7ea06a', '#48745c', '#a9b36a', '#c9983f'], W = 0, H = 0, D = 1, t = 0, items = [], birds = [], falls = [], mouse = { x: -999, y: -999 };
+  var INK = '#2f3b33', LEAF = ['#5f8a63', '#7ea06a', '#48745c', '#a9b36a', '#c9983f'], W = 0, H = 0, D = 1, t = 0, items = [], birds = [];
   var seed = 1; function rnd() { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; } function rr(a, b) { return a + (b - a) * rnd(); }
 
   /* ---- plants: grown once from a seed, then swayed while drawing ---- */
@@ -37,7 +37,7 @@
   function leaf(x, y, a, s, c, op) {
     var ca = Math.cos(a), sa = Math.sin(a), X = x + ca * s * 2, Y = y + sa * s * 2, nx = -sa * s * 0.62, ny = ca * s * 0.62, mx = x + ca * s * 0.9, my = y + sa * s * 0.9;
     g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(mx + nx, my + ny, X, Y); g.quadraticCurveTo(mx - nx, my - ny, x, y);
-    g.globalAlpha = op * 0.78; g.fillStyle = c; g.fill(); g.globalAlpha = op * 0.8; g.lineWidth = 0.8; g.stroke(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + ca * s * 1.6, y + sa * s * 1.6); g.stroke();
+    g.globalAlpha = op * 0.55; g.fillStyle = c; g.fill(); g.globalAlpha = op * 0.8; g.lineWidth = 0.8; g.stroke(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + ca * s * 1.6, y + sa * s * 1.6); g.stroke();
   }
   function drawPlant(it, oy) {
     var P = it.p, S = it.size, G = it.g * 1.5, i; g.strokeStyle = INK; g.lineCap = 'round'; g.globalAlpha = 1;
@@ -51,40 +51,25 @@
     g.globalAlpha = 1;
   }
 
-  /* ---- birds ---- */
-  var COAT = [['#33506b', '#d08a4c'], ['#4b4470', '#d9b36a'], ['#2f6b66', '#c96a6a'], ['#5a4a3a', '#d7a45a']];
-  function perched(b, x, y) {
-    var s = b.s, c = COAT[b.c]; g.save(); g.translate(x, y - s * 0.62 + Math.abs(Math.sin(b.hop * Math.PI)) * -s * 0.35); g.scale(b.dir * s / 20, s / 20); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 1.1;
-    g.beginPath(); g.moveTo(-1, 7); g.lineTo(-1.5, 12.4); g.moveTo(2.5, 7); g.lineTo(2, 12.4); g.stroke();                       // legs
-    g.fillStyle = c[0]; g.beginPath(); g.moveTo(-8, 1); g.lineTo(-22, 9); g.lineTo(-19, 11.5); g.lineTo(-6, 6); g.closePath(); g.fill(); g.stroke(); // tail
-    g.fillStyle = c[1]; g.beginPath(); g.moveTo(-10, 2); g.bezierCurveTo(-8, 10, 7, 11, 10, 1); g.bezierCurveTo(12, -5, 9, -13, 3, -13); g.bezierCurveTo(-3, -13, -3, -7, -10, 2); g.fill(); g.stroke(); // breast and head
-    g.fillStyle = c[0]; g.beginPath(); g.moveTo(-10, 2); g.bezierCurveTo(-3, -7, -3, -13, 3, -13); g.bezierCurveTo(7, -13, 9, -10, 9.5, -8); g.bezierCurveTo(5, -8, 3, -5, 3.5, -1); g.bezierCurveTo(1, 6, -7, 6, -10, 2); g.fill(); // cap and back
-    g.beginPath(); g.moveTo(2, -3); g.bezierCurveTo(3, 4, -5, 7, -13, 6); g.bezierCurveTo(-9, 2, -6, -3, 2, -3); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-1, 0); g.lineTo(-8, 4.5); g.moveTo(1, 1.5); g.lineTo(-5, 5.3); g.stroke(); // wing
-    g.fillStyle = '#e0a63a'; g.beginPath(); g.moveTo(9, -9.5); g.lineTo(14.5, -7.6); g.lineTo(9.2, -6.6); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(6, -9, 1.7, 0, TAU); g.fill(); g.fillStyle = '#1d1b2c'; g.beginPath(); g.arc(6.3, -9, 1.15, 0, TAU); g.fill(); g.restore();
+  /* ---- birds: plain pen drawings, sketched in line by line, then still. Each is a list of strokes in a 0..140 box;
+     the first stroke is the outline and is filled with paper so nothing shows through. ---- */
+  var DRAW = {
+    song: { foot: [63, 96], p: ['M88 30C84 17 68 15 60 26C54 36 40 44 28 56L3 78L9 85L36 71C46 83 66 85 78 71C88 59 93 47 88 36Z', 'M88 29L102 33L88 36.5M89 32.8L98 33', 'M62 40C49 44 36 56 20 69C40 71 58 67 66 55C70 48 68 42 62 40Z',
+      'M59 48C49 53 39 60 29 67M63 53C55 59 47 63 39 68M54 45C45 50 35 58 24 68', 'M60 44c-2 1-3 3-3 5M64 46c-3 1-4 3-4 5M55 49c-2 1-3 3-3 4', 'M29 63L7 80M33 67L9 83', 'M75 46l4 6M80 42l4 5M72 54l4 6M66 62l4 5M82 51l3 5M58 69l4 4M74 64l3 3M68 70l3 3M50 73l4 3', 'M62 27l4 6M66 22l4 5M58 33l3 5M71 20l3 4M54 39l3 4M76 19l2 3', 'M72 34C76 38 82 38 86 35', 'M60 81L58 95M68 79L67 95M51 96L65 96M58 95L54 99M61 96L76 96M67 95L64 99'], eye: [78.5, 28.5] },
+    wren: { foot: [60, 96], p: ['M88 43C86 30 69 27 61 37C54 43 46 45 41 48L27 14L17 18L28 59C33 78 62 86 77 71C87 61 90 52 88 48Z', 'M88 42L103 39L89 47.5M90 44.5L99 41.5', 'M58 48C48 50 38 55 31 64C42 74 58 73 65 62C67 55 64 49 58 48Z', 'M57 54C50 56 43 60 37 66M61 59C54 62 48 66 43 70M53 51C46 53 39 57 33 63', 'M24 17L34 47M21 17L31 51M19 24l6-2M21 31l6-2M23 38l6-2M26 45l6-2', 'M74 56l4 5M80 53l4 5M70 64l4 5M63 71l4 4M78 63l3 4M54 74l4 3', 'M63 37l4 5M68 33l4 5M59 42l3 4M74 31l2 4', 'M68 41C74 37 80 38 85 42', 'M56 80L55 95M65 79L65 95M47 96L62 96M55 95L51 99M59 96L74 96M65 95L62 99'], eye: [78, 41] },
+    swallow: { foot: [70, 50], fill: [2, 4], p: ['M12 53C20 44 34 42 48 46C70 50 90 58 108 72L139 88L112 81L126 102L98 78C76 74 50 68 34 61C26 59 19 57 12 53Z', 'M12 53L4 54L13 56', 'M46 46C54 25 76 7 114 1C98 18 88 36 78 55', 'M54 46C64 28 82 14 104 6M62 48C72 33 84 20 98 10M70 51C78 38 86 26 94 14', 'M40 62C44 80 60 98 90 108C80 93 74 80 71 69', 'M48 65C54 80 66 92 82 102M56 67C61 78 68 88 76 97M64 69C67 77 71 84 75 91', 'M26 47l4 5M34 45l4 6M43 46l4 6M84 60l5 4M94 65l5 4', 'M16 56C20 60 27 60 31 57', 'M104 73L128 84M102 77L118 94'], eye: [21, 51] }
+  };
+  Object.keys(DRAW).forEach(function (k) {
+    var B = DRAW[k]; B.path = B.p.map(function (q) { return new Path2D(q); });
+    var pr = document.createElementNS('http://www.w3.org/2000/svg', 'path'); B.len = B.p.map(function (q) { pr.setAttribute('d', q); return pr.getTotalLength(); });
+  });
+  function sketch(b, x, y) {
+    var B = DRAW[b.kind], n = B.path.length, k = b.s / 100; g.save(); g.translate(x, y); g.scale(b.dir * k, k); if (b.rot) g.rotate(b.rot); g.translate(-B.foot[0], -B.foot[1]); g.strokeStyle = '#1f1b36'; g.lineCap = g.lineJoin = 'round';
+    for (var i = 0; i < n; i++) { var f = Math.max(0, Math.min(1, b.g * (n * 0.6 + 1) - i * 0.6)); if (!f) break; if (i === 0) { g.globalAlpha = f; g.fillStyle = '#f5f1e7'; g.fill(B.path[0]); } if (B.fill && B.fill.indexOf(i) >= 0) { g.globalAlpha = f; g.fillStyle = '#f5f1e7'; g.fill(B.path[i]); } g.globalAlpha = i > 2 ? 0.8 : 1; g.lineWidth = (i === 0 ? 1.5 : i > 2 ? 0.85 : 1.2) / k; g.setLineDash(f < 1 ? [B.len[i] * f, 9999] : []); g.stroke(B.path[i]); }
+    g.setLineDash([]); if (b.g > 0.6) { g.globalAlpha = 1; g.fillStyle = '#1f1b36'; g.beginPath(); g.arc(B.eye[0], B.eye[1], 2.7, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(B.eye[0] + 0.9, B.eye[1] - 0.9, 0.85, 0, TAU); g.fill(); }
+    g.restore();
   }
-  function flying(x, y, s, a, flap, c, op) {
-    g.save(); g.translate(x, y); g.globalAlpha = op; if (Math.cos(a) < 0) { g.scale(-1, 1); a = Math.PI - a; } g.rotate(a); g.scale(s / 20, s / 20); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 1;
-    var f = Math.sin(flap), up = -17 * f - 3; function wing(o, k) { g.beginPath(); g.moveTo(5 + o, -2); g.quadraticCurveTo(3 + o, up * 0.72 * k, -7 + o, up * k); g.quadraticCurveTo(-5 + o, up * 0.35 * k, -5 + o, 0); g.closePath(); g.fill(); g.stroke(); }
-    g.fillStyle = COAT[c][0]; g.globalAlpha = op * 0.65; wing(3, 0.86); g.globalAlpha = op;
-    g.beginPath(); g.moveTo(-8, -1); g.lineTo(-19, -4); g.lineTo(-15, 0); g.lineTo(-19, 3); g.lineTo(-7, 2.5); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = COAT[c][1]; g.beginPath(); g.moveTo(-10, 0); g.bezierCurveTo(-5, 6, 7, 6, 12, -1); g.bezierCurveTo(11, -6, 5, -6, 2, -4); g.bezierCurveTo(-3, -4, -7, -2, -10, 0); g.fill(); g.stroke();
-    g.fillStyle = COAT[c][0]; g.beginPath(); g.moveTo(-10, 0); g.bezierCurveTo(-5, -4, 0, -5, 4, -5.2); g.bezierCurveTo(8, -5.4, 10.5, -4, 11.4, -2.4); g.bezierCurveTo(5, -2, -2, 0.5, -10, 0); g.fill();
-    g.fillStyle = '#e0a63a'; g.beginPath(); g.moveTo(11.4, -2.6); g.lineTo(15.5, -1); g.lineTo(11.6, -0.2); g.fill(); wing(0, 1); g.restore();
-  }
-  function addBird(spot, c, s) { birds.push({ spot: spot, c: c, s: s, dir: rnd() < 0.5 ? -1 : 1, hop: 0, st: 0, x: 0, y: 0, vx: 0, vy: 0, wait: 0, turn: rr(1, 5), fl: rr(0, 6) }); }
-  function stepBird(b, dt, sy) {
-    var p = b.spot(); if (!p) { b.hide = true; return; } b.hide = false;
-    if (b.st === 0) { // sitting
-      b.x = p[0]; b.y = p[1]; if (b.hop > 0) b.hop = Math.max(0, b.hop - dt * 4); b.turn -= dt; if (b.turn < 0) { b.turn = 1.5 + Math.random() * 5; b.hop = 1; if (Math.random() < 0.6) b.dir *= -1; }
-      var dx = b.x - mouse.x, dy = b.y - 14 - (mouse.y + sy); if (dx * dx + dy * dy < 75 * 75) { b.st = 1; b.dir = dx < 0 && b.x > W * 0.25 ? -1 : 1; b.vx = b.dir * (150 + Math.random() * 70); b.vy = -170 - Math.random() * 60; b.wait = 5 + Math.random() * 4; }
-    } else if (b.st === 1) { // leaving
-      b.fl += dt * 24; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += Math.sin(b.fl * 0.2) * 60 * dt; b.vx *= 1 + dt * 0.25; b.wait -= dt;
-      if (b.wait < 0) { b.st = 2; b.x = p[0] + (Math.random() < 0.5 ? -1 : 1) * W * 0.7; b.y = p[1] - H * 0.55; }
-    } else { // coming back
-      b.fl += dt * 20; var ex = p[0] - b.x, ey = p[1] - 10 - b.y, d = Math.hypot(ex, ey), v = Math.min(260, 60 + d * 1.6); b.vx = ex / d * v; b.vy = ey / d * v + Math.sin(b.fl * 0.25) * 18; b.x += b.vx * dt; b.y += b.vy * dt; if (d < 7) { b.st = 0; b.hop = 0.8; b.dir = b.vx < 0 ? -1 : 1; b.turn = 3; }
-    }
-  }
+  function addBird(spot, kind, s, dir, rot) { birds.push({ spot: spot, kind: kind, s: s, dir: dir || 1, rot: rot || 0, g: still ? 1 : 0 }); }
 
   /* ---- where things live (page coordinates) ---- */
   function box(e) { var r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top + scrollY, b: r.bottom + scrollY, w: r.width, h: r.height }; }
@@ -93,28 +78,21 @@
   function build() {
     items = []; birds = []; seed = 11; var phone = W < 700;
     function add(kind, q, size, sd, at) { var e = el(q); if (!e) return null; var it = { kind: kind, el: e, size: size, p: kind === 'grass' ? null : plant(kind, size, sd), at: at, g: still ? 1 : 0, x: 0, y: 0, w: 0 }; items.push(it); place(it); return it; }
-    function sit(it, k, c, s) { if (!it || !it.p.perch.length) return; var p = it.p.perch[k % it.p.perch.length]; addBird(function () { return it.g * 1.5 > p[2] + 0.4 ? [it.x + p[0] + sway(p[0], p[1], it.size), it.y + p[1]] : null; }, c, s); }
-    function top(q, f, c, s) { var e = el(q); if (e) addBird(function () { var b = box(e); return b.w && getComputedStyle(e).display !== 'none' ? [b.l + b.w * f, b.t] : null; }, c, s); }
+    function sit(it, k, kind, s, dir) { if (!it || !it.p.perch.length) return; var p = it.p.perch[k % it.p.perch.length]; addBird(function () { return it.g * 1.5 > p[2] + 0.4 ? [it.x + p[0] + sway(p[0], p[1], it.size), it.y + p[1]] : null; }, kind, s, dir); }
+    function top(q, f, kind, s, dir) { var e = el(q); if (e) addBird(function () { var b = box(e); return b.w && getComputedStyle(e).display !== 'none' ? [b.l + b.w * f, b.t + 1] : null; }, kind, s, dir); }
+    function sky(q, fx, dy, s, dir, rot) { var e = el(q); if (e) addBird(function () { var b = box(e); return [W * fx, b.t + dy]; }, 'swallow', s, dir, rot); }
     if (!phone) {
-      var a = add('branch', '#fet', Math.min(420, W * 0.29), 5, function (i, b) { i.x = W + 8; i.y = b.b - b.h * 0.13; }); sit(a, 1, 0, 27); sit(a, 3, 1, 24);
-      var c = add('branch', '#agent', Math.min(460, W * 0.32), 23, function (i, b) { i.x = W + 8; i.y = b.b - b.h * 0.12; }); sit(c, 2, 2, 27);
+      var a = add('branch', '#fet', Math.min(420, W * 0.29), 5, function (i, b) { i.x = W + 8; i.y = b.b - b.h * 0.13; }); sit(a, 1, 'song', 62, -1);
+      var c = add('branch', '#agent', Math.min(460, W * 0.32), 23, function (i, b) { i.x = W + 8; i.y = b.b - b.h * 0.12; }); sit(c, 2, 'wren', 58, 1);
     }
-    var list = box(el('#timeline')), room = W - list.r; if (room > 190) { var d = add('tree', '#experience', Math.min(300, room * 0.72), 9, function (i, b) { i.x = W - room * 0.46; i.y = b.b; }); sit(d, 2, 3, 23); }
-    var foot = '#about .foot', big = add('tree', foot, phone ? 230 : Math.min(520, W * 0.36), 41, function (i, b) { i.x = phone ? W * 0.68 : W * 0.76; i.y = b.b + (phone ? 270 : 60); }); sit(big, 1, 0, phone ? 21 : 28); sit(big, 3, 2, phone ? 19 : 25); if (!phone) sit(big, 5, 1, 26);
-    if (!phone) { var sm = add('tree', foot, 210, 17, function (i, b) { i.x = W * 0.93; i.y = b.b + 60; }); sit(sm, 1, 3, 20); }
+    var list = box(el('#timeline')), room = W - list.r; if (room > 190) add('tree', '#experience', Math.min(300, room * 0.72), 9, function (i, b) { i.x = W - room * 0.46; i.y = b.b; });
+    var foot = '#about .foot', big = add('tree', foot, phone ? 230 : Math.min(520, W * 0.36), 41, function (i, b) { i.x = phone ? W * 0.68 : W * 0.76; i.y = b.b + (phone ? 270 : 60); }); sit(big, 1, 'song', phone ? 40 : 58, 1); if (!phone) sit(big, 3, 'wren', 50, -1);
+    if (!phone) add('tree', foot, 210, 17, function (i, b) { i.x = W * 0.93; i.y = b.b + 60; });
     add('grass', foot, 1, 1, function (i, b) { i.x = 0; i.w = W; i.y = b.b + (phone ? 270 : 60); });
-    top('#dbs .photo', phone ? 0.85 : 0.24, 3, 25); top('#wires .photo', phone ? 0.85 : 0.7, 1, 26); top('#lenia .photo', phone ? 0.85 : 0.3, 0, 26); top('#flow', phone ? 0.3 : 0.12, 2, 27); if (!phone) top('#flow', 0.155, 1, 24);
-    falls = []; for (var i = 0; i < (still ? 0 : phone ? 4 : 9); i++) falls.push({ x: rr(W * 0.45, W), y: rr(-H, H), s: rr(5, 9), v: rr(16, 30), a: rr(0, TAU), c: LEAF[rnd() * 5 | 0], p: rr(0, TAU) });
+    top('#wires .photo', phone ? 0.85 : 0.7, 'song', 60, -1); top('#lenia .photo', phone ? 0.85 : 0.3, 'wren', 58, 1); top('#flow', phone ? 0.3 : 0.1, 'song', 60, 1); if (!phone) top('#flow', 0.155, 'wren', 54, -1);
+    if (W >= 1300) { sky('#about', 0.9, 190, 118, 1, 0); sky('#about', 0.955, 330, 74, 1, 0.12); sky('#about', 0.87, 400, 56, 1, -0.1); }
   }
   function size() { W = document.documentElement.clientWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 2); cv.width = W * D; cv.height = H * D; build(); }
-
-  /* ---- a small flock crosses the 3D screens now and then ---- */
-  var flock = { x: -200, y: 0, wait: 3, n: 7 };
-  function drawFlock(dt) {
-    if (flock.wait > 0) { flock.wait -= dt; if (flock.wait <= 0) { flock.x = -160; flock.y = H * (0.14 + Math.random() * 0.22); } return; }
-    flock.x += dt * 95; for (var i = 0; i < flock.n; i++) { var r = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; flying(flock.x - r * 40 - (i * 13) % 11, flock.y + sd * r * 21 + Math.sin(t * 1.4 + i) * 7 - flock.x * 0.05, 15 - (i % 3), -0.06 + Math.sin(t + i) * 0.06, t * 9 + i * 1.7, i % 4, 0.92); }
-    if (flock.x > W + 260) flock.wait = 14 + Math.random() * 12;
-  }
 
   var last = 0, tick = 0;
   function frame(now) {
@@ -127,14 +105,10 @@
       if (it.y - sy - it.size * 0.35 < H) it.g = Math.min(1, it.g + dt / 2.6);
       if (it.kind === 'grass') drawGrass(it, -sy); else drawPlant(it, -sy);
     });
-    var end = el('#experience'), three = top0 < H * 0.5 && box(end).t - sy > H * 0.7;
-    if (!still && three) { drawFlock(dt); g.strokeStyle = INK; falls.forEach(function (f) { f.y += f.v * dt; f.x += Math.sin(t * 0.8 + f.p) * 16 * dt; f.a += Math.sin(t + f.p) * dt; if (f.y > (W < 700 ? H * 0.36 : H + 20)) { f.y = -20; f.x = W * (0.45 + Math.random() * 0.55); } leaf(f.x, f.y, f.a, f.s, f.c, 0.8); }); g.globalAlpha = 1; }
-    birds.forEach(function (b) { if (!still) stepBird(b, dt, sy); else { var p = b.spot(); b.hide = !p; if (p) { b.x = p[0]; b.y = p[1]; } } if (b.hide || b.y - sy < -60 || b.y - sy > H + 60 || b.x < -60 || b.x > W + 60) return; if (b.st === 0) perched(b, b.x, b.y - sy); else flying(b.x, b.y - sy, b.s * 1.05, Math.atan2(b.vy, b.vx), b.fl, b.c, 1); });
+    birds.forEach(function (b) { var p = b.spot(); if (!p) return; var y = p[1] - sy; if (y < -120 || y > H + 120) return; if (y < H * 0.94 && b.g < 1) b.g = Math.min(1, b.g + dt / 1.8); sketch(b, p[0], y); });
     g.restore();
   }
-  addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  addEventListener('pointerdown', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (document.documentElement.clientWidth !== W) size(); else { H = innerHeight; cv.height = H * D; } if (still) frame(0); }, 120); });
   size(); requestAnimationFrame(frame); if (still) addEventListener('scroll', function () { requestAnimationFrame(frame); }, { passive: true });
-  window.__nature = { flock: flock, birds: birds, time: function () { var a = performance.now(); for (var i = 0; i < 10; i++) { frame(last + 16); } return (performance.now() - a) / 10; } };
+  window.__nature = { birds: birds, time: function () { var a = performance.now(); for (var i = 0; i < 10; i++) { frame(last + 16); } return (performance.now() - a) / 10; } };
 })();
