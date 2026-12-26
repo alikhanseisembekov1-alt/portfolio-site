@@ -255,9 +255,11 @@
   }
   document.getElementById('sheet-prev').addEventListener('click', function () { stepSheet(-1); });
   document.getElementById('sheet-next').addEventListener('click', function () { stepSheet(1); });
-  document.addEventListener('keydown', function (e) { if (sheet.hidden) return; if (e.key === 'ArrowRight') stepSheet(1); if (e.key === 'ArrowLeft') stepSheet(-1); });
+  document.addEventListener('keydown', function (e) { if (sheet.hidden || e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') stepSheet(1); if (e.key === 'ArrowLeft') stepSheet(-1); });
+  var hero = null;
+  function dropHero() { if (hero) { hero.remove(); hero = null; } }
   function openCase(id) {
-    var c = CASES[id]; if (!c) return;
+    var c = CASES[id]; if (!c) return; dropHero();
     document.getElementById('sheet-title').textContent = c.title; document.getElementById('sheet-kicker').textContent = c.kicker;
     sheetMain.textContent = ''; sheetSide.textContent = '';
     var hd = c.heads || ['The problem', 'What I did', 'Result'];
@@ -267,7 +269,7 @@
     if (c.next) part(sheetMain, 'Next', c.next);
     var fig = el('figure', 'photo' + (c.fig.chart ? ' chart' : '') + (c.fig.set && !c.fig.plain ? ' poly' : ''));
     if (c.fig.set) { buildSet(fig, c.fig.set); }
-    else if (c.fig.chart) { var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'pic plot'); s.setAttribute('id', 'sheet-chart'); s.setAttribute('viewBox', '0 0 300 225'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', dbsChart.getAttribute('aria-label')); fig.appendChild(s); drawChart(s, freqIdx); sheetSide.appendChild(dbsDial); }
+    else if (c.fig.chart) { var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('class', 'pic plot'); s.setAttribute('id', 'sheet-chart'); s.setAttribute('viewBox', '0 0 300 225'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', dbsChart.getAttribute('aria-label')); fig.appendChild(s); drawChart(s, freqIdx); }
     else if (c.fig.img) { var im = el('img', 'pic'); im.src = document.querySelector(c.fig.img).src; im.alt = document.querySelector(c.fig.img).alt; fig.appendChild(im); }
     else if (c.fig.video) { var sv0 = document.querySelector(c.fig.video), vd = el('video', 'pic sq'); vd.src = sv0.getAttribute('src'); vd.poster = sv0.getAttribute('poster'); vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute('aria-label', sv0.getAttribute('aria-label')); if (reduce) vd.controls = true; else vd.autoplay = true; fig.appendChild(vd); }
     else if (c.fig.tpl) { fig.className = 'photo chart'; fig.appendChild(document.getElementById(c.fig.tpl).content.cloneNode(true)); }
@@ -277,8 +279,12 @@
     if (c.fig.extra || c.fig.extraSrc) { var f2 = el('figure', 'photo chart wide'), i2 = el('img', 'pic free'), s2 = c.fig.extraSrc ? { src: c.fig.extraSrc, alt: c.fig.extraAlt } : document.querySelector(c.fig.extra); i2.src = s2.src; i2.alt = s2.alt; i2.loading = 'lazy';
       if (c.fig.zoom) { var zb = el('button', 'zoom', 'View full size'); zb.type = 'button'; zb.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.addEventListener('click', function () { openLight(s2.src, s2.alt); }); i2.style.cursor = 'zoom-in'; f2.appendChild(zb); } f2.appendChild(i2); f2.appendChild(el('figcaption', '', c.fig.extraCap)); f2.style.setProperty('--rot', '0deg'); sheetMain.appendChild(f2); }
     fillMeta(c, c.stack); showSheet(c.kind || 'case', id);
+    if (id === 'dbs') { // the 3D neurons, with the frequency slider under them
+      hero = el('div', 'brain'); var bs = el('div', 'brain-stage'); hero.appendChild(bs); hero.appendChild(dbsDial); hero.appendChild(el('p', 'fine', 'Move the slider: the neurons flash at rates scaled from my results (median firing rate, % of baseline). Drag to turn the model.'));
+      sheetMain.parentNode.parentNode.insertBefore(hero, sheetMain.parentNode); if (!window.mountBrain || !window.mountBrain(bs, function () { return { freq: freq, rates: rates }; })) bs.remove();
+    }
   }
-  function closeCase(fromPop) { if (sheet.hidden) return; sheet.hidden = true; sheetNow = null; sheet.classList.remove('in', 'out'); docEl.style.overflow = ''; if (sheetFrom) sheetFrom.focus();
+  function closeCase(fromPop) { if (sheet.hidden) return; sheet.hidden = true; sheetNow = null; dropHero(); sheet.classList.remove('in', 'out'); docEl.style.overflow = ''; if (sheetFrom) sheetFrom.focus();
     try { if (fromPop !== true && /^#(file|note)-/.test(location.hash)) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); } } catch (e) {} }
   var NOTES = {
     sem: { meta: [['Filed', 'Characterization'], ['Used in', 'Metal nanowires ; microcapsules ; battery cathodes']], title: 'HOW A SCANNING ELECTRON MICROSCOPE WORKS', kicker: 'Field note 01 · Characterization',
@@ -422,7 +428,7 @@
       ],
       side: [ { tpl: 'tpl-dls', cap: 'Top: the DLS set-up. Middle: flicker by size. Bottom: gold’s plasmon peak.' } ] }
   };
-  function openNote(id) {
+  function openNote(id) { dropHero();
     var c = NOTES[id]; if (!c) return;
     document.getElementById('sheet-title').textContent = c.title; document.getElementById('sheet-kicker').textContent = c.kicker;
     sheetMain.textContent = ''; sheetSide.textContent = '';
@@ -1080,7 +1086,7 @@
   var tmp = new THREE.Vector3(), skT = 0, lastSk = 0, hT = 0, hPh = 0, hK = 1, skPos = new THREE.Vector3(), skDir = new THREE.Vector3();
   var frontEl = document.getElementById('front'), drawn = 0;
   function frame(now) {
-    if (drawn > 5 && frontEl && window.scrollY < 4) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen
+    if (drawn > 5 && ((frontEl && window.scrollY < 4) || !sheet.hidden)) { last = now; requestAnimationFrame(frame); return; } // fully covered by the front screen or an open page
     drawn++;
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;
