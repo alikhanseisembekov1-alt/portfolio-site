@@ -477,6 +477,8 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-case]'), function (b) { b.addEventListener('click', function () { sheetFrom = b; openCase(b.getAttribute('data-case')); }); });
+  // the whole experience row opens its file, not only the button
+  Array.prototype.forEach.call(document.querySelectorAll('.tl-item'), function (r) { r.addEventListener('click', function (e) { if (!e.target.closest('button, a') && !String(getSelection())) r.querySelector('[data-case]').click(); }); });
   document.getElementById('sheet-close').addEventListener('click', closeCase);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCase(); });
 
