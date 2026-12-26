@@ -16,11 +16,11 @@
         r += 0.62 * exp(-Math.pow((s - 0.66 + 0.1 * sin(t * 0.4)) / 0.16, 2)) * near(a, 4.1 + t * 0.3, 0.6);
         o[0] = s * 1.55 + 0.42 * r * cos(a + 0.6); o[1] = r * cos(a); o[2] = r * sin(a);
       } },
-    { name: 'One pulse, many answers', text: 'A single pulse travels through a ring of neurons. Some layers go quiet and others answer louder.', href: '#dbs', n: 190, m: 220, from: [184, 69, 106], to: [214, 122, 30], tilt: [0.62, 0.2],
+    { name: 'Grown in segments', text: 'A twisting bundle of metal nanowires, after the eight-segment wires I grew inside 200 nm pores.', href: '#wires', n: 240, m: 72, from: [176, 118, 22], to: [84, 92, 130], tilt: [0.34, 0.5],
       at: function (i, a, t, o) {
-        var s = i * 2 - 1, loud = 0.12 + 0.88 * Math.pow(0.5 + 0.5 * sin(s * 3.4 + t * 0.25), 2), r = 0.62 + 0.42 * s * s, k;
-        for (k = 0; k < 5; k++) { var c = k * TAU / 5 + t * 0.22 + s * 0.9; r += loud * (0.62 * near(a, c, 0.012) - 0.16 * near(a, c + 0.24, 0.02)); }
-        o[0] = r * cos(a); o[1] = s * 0.82; o[2] = r * sin(a);
+        var u = a / Math.PI - 1, rho = Math.sqrt(i) * 0.86, phi = i * 239 * 2.39996 + u * (1.25 + 0.35 * sin(t * 0.3)) + t * 0.12;
+        var r = rho * (0.3 + 0.7 * u * u) * (1 + 0.07 * cos(u * 8 * Math.PI)); // eight segments along the length
+        o[0] = u * 1.5; o[1] = r * cos(phi); o[2] = r * sin(phi);
       } },
     { name: 'A shape that keeps itself', text: 'A living ring, after the artificial organisms I evolved. It bends all the time but never comes apart.', href: '#lenia', n: 260, m: 90, from: [14, 124, 123], to: [91, 74, 156], tilt: [0.95, 0.1],
       at: function (i, a, t, o) {

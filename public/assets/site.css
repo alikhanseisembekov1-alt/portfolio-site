@@ -584,3 +584,5 @@ h3 { font-size: 15px; } .stats span { font-size: 15.5px; } .tl-item .res { font-
 @media (max-width: 700px) { .lede, .hello .lede { font-size: 17.5px; } #sheet p, #sheet li { font-size: 17.5px; } .bar nav { font-size: 17px; } .bar.open { background: #f4f0e6; box-shadow: 0 18px 30px rgba(28, 24, 51, 0.18); } .tabs button { font-size: 13px; } .pop .card { min-width: min(330px, 84vw); font-size: 14.5px; } }
 .tile .nm { font-family: var(--sans) !important; font-size: 12.5px !important; }
 @media (max-width: 700px) { .sheet-top .brk { font-size: 13px; padding-inline: 5px; letter-spacing: 0.02em !important; } .sheet-nav { gap: 2px; margin-left: -5px; } }
+/* second screen: who I am in two lines, no repeat of the front page */
+#home .hello { align-items: center; } #home .hello-txt { gap: 14px; } #home .hello .meta { color: var(--ink); font-weight: 700; } #home .hello .meta i { font-weight: 400; }
