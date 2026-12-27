@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ability Draft simulator | Alikhan Seisembekov</title>
+<meta name="description" content="A playable, fan-made Ability Draft simulator: draft against nine bots, then watch the team fight. By Alikhan Seisembekov.">
+<meta name="theme-color" content="#0b0f12">
+<meta property="og:title" content="Ability Draft simulator">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/draft/draft.css">
+</head>
+<body data-phase="lobby">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a href="/" data-home>Alikhan Seisembekov</a>
+  <div class="clock" id="clock" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle id="ring" cx="32" cy="32" r="28" pathLength="100"/></svg><b id="secs"></b></div>
+  <nav><button type="button" id="sound" aria-pressed="false">Sound off</button><button type="button" id="quit" hidden>Leave draft</button></nav>
+</header>
+
+<main>
+  <section id="lobby">
+    <h1>Ability Draft</h1>
+    <p>Ten players, twelve heroes, forty-eight abilities. You get a random hero. Take turns to give it three abilities and one ultimate, before the other nine take what you wanted.</p>
+    <form id="setup">
+      <fieldset><legend>Time per pick</legend><label><input type="radio" name="time" value="5"><span>5 seconds</span></label><label><input type="radio" name="time" value="12" checked><span>12 seconds</span></label><label><input type="radio" name="time" value="0"><span>No limit</span></label></fieldset>
+      <fieldset><legend>Opponents</legend><label><input type="radio" name="skill" value="0"><span>Casual</span></label><label><input type="radio" name="skill" value="1" checked><span>Sharp</span></label><label><input type="radio" name="skill" value="2"><span>Ruthless</span></label></fieldset>
+      <div class="go"><button type="submit" class="main">Start the draft</button><button type="button" id="daily">Play today's board</button></div>
+    </form>
+  </section>
+
+  <section id="table" hidden>
+    <ol class="team" id="t0" aria-label="Radiant"></ol>
+    <div class="mid">
+      <div class="status"><p id="say" aria-live="polite"></p><ol id="order" aria-label="Pick order"></ol></div>
+      <div id="board"></div>
+      <div id="info"></div>
+    </div>
+    <ol class="team" id="t1" aria-label="Dire"></ol>
+  </section>
+
+  <section id="end" hidden>
+    <div class="end-top"><h2 id="end-h"></h2><p id="end-p"></p><div class="go"><button type="button" class="main" id="fight">Start the team fight</button><button type="button" id="again">Draft again</button><button type="button" id="share">Copy link to this board</button></div></div>
+    <div id="arena"><div class="line" id="a0"></div><div class="line" id="a1"></div></div>
+    <p id="log" aria-live="polite"></p>
+    <div id="bars"></div>
+  </section>
+</main>
+<div id="fx" aria-hidden="true"></div>
+<footer><p>A fan-made simulator. Dota 2 and its hero and ability names belong to Valve; this page is not connected to Valve. The icons are original. Numbers: <span id="ver"></span> from <a href="https://github.com/odota/dotaconstants">OpenDota</a>. Bot choices and fight results use my own scoring, not real win rates.</p></footer>
+<script src="assets/draft/data.js"></script>
+<script src="assets/draft/icons.js"></script>
+<script src="assets/draft/draft.js"></script>
+</body>
+</html>
